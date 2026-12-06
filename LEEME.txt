@@ -1,0 +1,35 @@
+MÁQUINA BRAILLE VIRTUAL
+Escritura braille a seis teclas
+================================
+
+Dirección de la aplicación:
+https://tecnologia-accesible.github.io/maquina-braille/
+
+Funciona en Chrome, Edge, Firefox y Safari (también en iPad), con o sin
+lector de pantalla. La aplicación empieza siempre con una hoja en blanco;
+los trabajos se guardan en archivos .mbv (Archivo > Guardar) y al salir
+pregunta si se quieren guardar los cambios.
+
+
+CÓMO INSTALARLA COMO APLICACIÓN (opcional)
+- Windows / Mac / Chromebook (Chrome o Edge): abrir la dirección y pulsar
+  el botón "Instalar" de la barra de direcciones, o el menú del navegador
+  > "Instalar Máquina Braille Virtual".
+- Android (Chrome): menú > "Añadir a pantalla de inicio" o "Instalar aplicación".
+- iPad / iPhone (Safari): botón Compartir > "Añadir a pantalla de inicio".
+Una vez abierta por primera vez con internet, funciona sin conexión.
+
+
+CONTENIDO DE ESTE REPOSITORIO
+- index.html .............. la aplicación completa (con los sonidos incluidos)
+- manifest.webmanifest .... nombre e iconos para instalarla como aplicación
+- sw.js ................... permite usarla sin conexión a internet
+- iconos .................. iconos de la aplicación
+
+Las actualizaciones se publican subiendo un index.html nuevo y cambiando el
+texto de VERSION en sw.js; los equipos las reciben la próxima vez que abren
+la aplicación con internet.
+
+No funciona abriendo index.html desde Google Drive, OneDrive o la vista
+previa de Archivos del iPad: esos servicios no ejecutan el programa.
+Sí funciona con doble clic en una computadora, o desde la dirección de arriba.
