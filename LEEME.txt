@@ -3,7 +3,7 @@ Escritura braille a seis teclas
 ================================
 
 Dirección de la aplicación:
-https://tecnologia-accesible.github.io/maquina-braille/
+https://soluciones-accesibles.github.io/maquina-braille/
 
 Funciona en Chrome, Edge, Firefox y Safari (también en iPad), con o sin
 lector de pantalla. La aplicación empieza siempre con una hoja en blanco;
