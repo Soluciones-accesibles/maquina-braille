@@ -532,7 +532,7 @@ dialog input[type="text"]:focus-visible{outline:2px solid var(--accent);outline-
           <li><b>Control + B:</b> buscar · <b>F9:</b> buscar siguiente · <b>Mayúsculas + F9:</b> buscar anterior · <b>Control + I:</b> ir a la hoja</li>
           <li><b>Control + U:</b> nueva hoja (pregunta antes de borrar) · <b>Control + R:</b> cerrar el trabajo · <b>Control + G:</b> guardar · <b>Control + Mayúsculas + G:</b> guardar como · <b>Control + O:</b> abrir</li>
           <li><b>F1:</b> ayuda · <b>F2:</b> cambiar vista · <b>F3:</b> puntos de la palabra · <b>F4:</b> leer línea · <b>F8:</b> leer hoja</li>
-          <li><b>Alt + A:</b> Archivo · <b>Alt + E:</b> Edición · <b>Alt + V:</b> Ver · <b>Alt + O:</b> Formato · <b>Alt + S:</b> Signografía · <b>Alt + Y:</b> Ayuda · <b>F10:</b> barra de menús</li>
+          <li><b>Alt + A:</b> Archivo · <b>Alt + E:</b> Edición · <b>Alt + V:</b> Ver · <b>Alt + O:</b> Formato · <b>Alt + S:</b> Signografía · <b>Alt + Y:</b> Ayuda · <b>F10</b> o <b>Alt</b> (pulsar y soltar): barra de menús; otra vez, vuelve a la hoja</li>
         </ul>
       </section>
       <section>
@@ -4277,6 +4277,24 @@ function navMove(e){
   else if (e.key==='Home') moveRead(e.ctrlKey?'top':'home');
   else if (e.key==='End') moveRead(e.ctrlKey?'bottom':'end');
 }
+// Barra de menús con F10 o pulsando y soltando Alt (sin otra tecla); otra vez, vuelve a la hoja
+let altArmed=false;
+function toggleMenubar(){
+  if ($('menubar').contains(document.activeElement)){ closeMenus(); focusWrite(); }
+  else { closeMenus(); focusTop($('mbFile')); }
+}
+window.addEventListener('keydown', e=>{
+  if (e.key==='Alt'){ if (!e.repeat) altArmed = !e.ctrlKey && !e.metaKey && !e.shiftKey; return; }
+  altArmed=false;
+}, true);
+window.addEventListener('keyup', e=>{
+  if (e.key!=='Alt') return;
+  const go=altArmed; altArmed=false;
+  if (!go || !$('exitScreen').hidden || document.querySelector('dialog[open]')) return;
+  e.preventDefault(); toggleMenubar();
+}, true);
+window.addEventListener('blur', ()=>{ altArmed=false; });
+document.addEventListener('pointerdown', ()=>{ altArmed=false; }, true);
 const ACCEL = {KeyA:'mbFile', KeyE:'mbEdit', KeyV:'mbView', KeyO:'mbFormat', KeyS:'mbSign', KeyY:'mbHelp'};
 const GRADE_KEYS = {Digit1:'integral', Digit2:'steno', Digit3:'math', Digit4:'chem', Numpad1:'integral', Numpad2:'steno', Numpad3:'math', Numpad4:'chem'};
 window.addEventListener('keydown', e=>{
@@ -4287,7 +4305,7 @@ window.addEventListener('keydown', e=>{
   if (e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code==='KeyL'){ e.preventDefault(); closeMenus(); toggleBrCells(); return; }
   if (e.target && e.target.closest && e.target.closest('dialog')) return;          // los diálogos usan su teclado normal
   if (e.altKey && !e.ctrlKey && !e.metaKey && ACCEL[e.code]){ e.preventDefault(); openMenu($(ACCEL[e.code]), 'first'); return; }
-  if (e.key==='F10' && !e.shiftKey){ e.preventDefault(); closeMenus(); focusTop($('mbFile')); return; }
+  if (e.key==='F10' && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey){ e.preventDefault(); toggleMenubar(); return; }
   if (e.key==='F1'){ e.preventDefault(); openHelp('hUse'); return; }
   if ((e.ctrlKey || e.metaKey) && !e.altKey){
     if (e.key==='+' || e.key==='=' || e.code==='NumpadAdd'){ e.preventDefault(); setZoom(+1); return; }
