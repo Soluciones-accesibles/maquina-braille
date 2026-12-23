@@ -3124,7 +3124,7 @@ function decode(cells, grade, st){
       }
       if (!lit() && LOWANY[c]){ put(i,1,fmt(LOWANY[c])); i++; prev = true; start = false; continue; }
       const p = start && !(inTail && i>a) ? (oneBy(c,'o') || oneBy(c,'c')) : oneBy(c,'c') || oneBy(c,'o');
-      if (p){ put(i,1,p.t==='\'' ? '’' : p.t,{say:L(p.es,p.en)}); i++; digits = false; if (p.t!=='\''){ prev = false; if (caps==='word') caps = ''; } if (p.k==='o') start = true; else if (p.t!=='\'') start = false; else start = false; continue; }
+      if (p){ put(i,1,p.t==='\'' ? '’' : p.t,{say:L(p.es,p.en)}); i++; digits = false; if (p.t!=='\'') prev = false; if (caps==='word') caps = ''; if (p.k==='o') start = true; else if (p.t!=='\'') start = false; else start = false; continue; }
       put(i,1,String.fromCharCode(0x2800+c),{unk:true}); i++; prev = false; start = false;
     }
     /* exponente o subíndice: la cifra o letra que sigue se ve volada o baja */
@@ -3143,7 +3143,7 @@ function decode(cells, grade, st){
       const core = cells.slice(i, z), rest = cells.slice(z, e); if (!core.length) return 0;
       /* lo que sigue: cierre, o apóstrofo y 's, 't, 'd, 'll, 're, 've */
       let r = z;
-      if (cells[r]===C3 && r<e){ let q = r+1, s = ''; while (q<e && ALPHA[cells[q]] && s.length<2){ s += ALPHA[cells[q]]; q++; } if (APO.includes(s) && tailStart(cells,q,e)<=q) r = q; }
+      if (cells[r]===C3 && r<e){ let q = r+1, s = ''; while (q<e && cells[q]===C6) q++; while (q<e && ALPHA[cells[q]] && s.length<2){ s += ALPHA[cells[q]]; q++; } if (APO.includes(s) && tailStart(cells,q,e)<=q) r = q; }
       if (r!==z ? false : tailStart(cells,z,e)>z) return 0;
       let w = '';
       if (core.length===1){
