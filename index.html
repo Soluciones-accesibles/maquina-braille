@@ -356,8 +356,8 @@ dialog input[type="text"]:focus-visible{outline:2px solid var(--accent);outline-
           <li role="none"><button role="menuitemradio" tabindex="-1" data-cmd="gMath" data-grade="math" aria-checked="false" aria-keyshortcuts="Control+Shift+3"><span class="chk" aria-hidden="true"></span>Matemáticas (Código Matemático Unificado)<span class="sc">Ctrl+Mayús+3</span></button></li>
           <li role="none"><button role="menuitemradio" tabindex="-1" data-cmd="gChem" data-grade="chem" aria-checked="false" aria-keyshortcuts="Control+Shift+4"><span class="chk" aria-hidden="true"></span>Química lineal (B 6-1)<span class="sc">Ctrl+Mayús+4</span></button></li>
           <li role="separator"></li>
-          <li role="none"><button role="menuitemradio" tabindex="-1" data-cmd="gEn1" data-grade="en1" aria-checked="false" aria-keyshortcuts="Control+Shift+5"><span class="chk" aria-hidden="true"></span>Inglés integral (UEB)<span class="sc">Ctrl+Mayús+5</span></button></li>
-          <li role="none"><button role="menuitemradio" tabindex="-1" data-cmd="gEn2" data-grade="en2" aria-checked="false" aria-keyshortcuts="Control+Shift+6"><span class="chk" aria-hidden="true"></span>Inglés grado 2 (UEB)<span class="sc">Ctrl+Mayús+6</span></button></li>
+          <li role="none"><button role="menuitemradio" tabindex="-1" data-cmd="gEn1" data-grade="en1" aria-checked="false"><span class="chk" aria-hidden="true"></span>Inglés integral (UEB)<span class="sc"></span></button></li>
+          <li role="none"><button role="menuitemradio" tabindex="-1" data-cmd="gEn2" data-grade="en2" aria-checked="false"><span class="chk" aria-hidden="true"></span>Inglés grado 2 (UEB)<span class="sc"></span></button></li>
         </ul>
       </li>
       <li role="none"><button class="mb" role="menuitem" id="mbHelp" aria-haspopup="menu" aria-expanded="false" aria-controls="mHelp" aria-keyshortcuts="Alt+Y" tabindex="-1"><span>A<u>y</u>uda</span></button>
@@ -446,7 +446,7 @@ dialog input[type="text"]:focus-visible{outline:2px solid var(--accent);outline-
         </ul>
         <h4>Signografía</h4>
         <ul>
-          <li>Arriba a la derecha se indica la signografía del lugar donde está el cursor. Se cambia en el menú <b>Signografía</b> (Alt + S) o con <b>Control + Mayúsculas + 1 a 6</b>.</li>
+          <li>Arriba a la derecha se indica la signografía del lugar donde está el cursor. Se cambia en el menú <b>Signografía</b> (Alt + S) o con <b>Control + Mayúsculas + 1 a 4</b>. Los números 1 a 4 corresponden siempre a las signografías del idioma de la aplicación; las de otros idiomas se eligen en el mismo menú.</li>
           <li>Un documento puede mezclar signografías por <b>bloques</b>: un bloque es un grupo de líneas seguidas, y entre bloques de distinta signografía hay siempre una línea en blanco, como en los textos escolares. Cada bloque se lee, se revisa y se guarda con su propia signografía.</li>
           <li>Si cambias de signografía en el punto de escritura, la aplicación deja la línea en blanco y empieza un bloque nuevo. Lo escrito antes conserva su signografía.</li>
           <li>Si pones el cursor dentro de un bloque ya escrito (con las flechas) y cambias de signografía, ese bloque pasa a la nueva. Sirve para corregir un bloque escrito con la signografía equivocada.</li>
@@ -535,7 +535,7 @@ dialog input[type="text"]:focus-visible{outline:2px solid var(--accent);outline-
           <li><b>Flechas:</b> leer · <b>Control + flechas:</b> palabra por palabra · <b>Control + Fin:</b> punto de escritura</li>
           <li><b>Mayúsculas + flechas:</b> seleccionar · <b>Control + A:</b> seleccionar todo</li>
           <li><b>Control + X / C / V:</b> cortar, copiar y pegar · <b>Escape:</b> cancelar la selección</li>
-          <li><b>Control + Mayúsculas + 1 a 6:</b> braille integral, estenografía, matemáticas, química, inglés integral o inglés grado 2</li>
+          <li><b>Control + Mayúsculas + 1 a 4:</b> con la aplicación en español, braille integral, estenografía, matemáticas o química; en inglés, inglés integral, inglés grado 2, matemáticas o química</li>
           <li><b>Control + Más / Menos / 0:</b> aumentar, reducir o restablecer el zoom · <b>Control + Mayúsculas + C:</b> fondo oscuro · <b>Control + Mayúsculas + V:</b> voz de la aplicación · <b>Alt + L:</b> mostrar la hoja en la línea braille sí o no · <b>Alt + Mayúsculas + L:</b> celdas exactas sí o no</li>
           <li><b>F7:</b> siguiente problema de escritura · <b>Mayúsculas + F7:</b> problema anterior</li>
           <li><b>Control + B:</b> buscar · <b>F9:</b> buscar siguiente · <b>Mayúsculas + F9:</b> buscar anterior · <b>Control + I:</b> ir a la hoja</li>
@@ -1976,7 +1976,7 @@ dialog input[type="text"]:focus-visible{outline:2px solid var(--accent);outline-
       </section>
       <section>
         <h3 id="hUeb" tabindex="-1">Braille inglés: integral y grado 2 (UEB)</h3>
-        <p>La hoja se puede escribir y leer en inglés según el <b>Unified English Braille</b> (reglas del ICEB, tercera edición, 2024), el código vigente en los países de habla inglesa. Hay dos signografías: <b>Inglés integral</b> (Control + Mayúsculas + 5), letra por letra, e <b>Inglés grado 2</b> (Control + Mayúsculas + 6), con contracciones.</p>
+        <p>La hoja se puede escribir y leer en inglés según el <b>Unified English Braille</b> (reglas del ICEB, tercera edición, 2024), el código vigente en los países de habla inglesa. Hay dos signografías: <b>Inglés integral</b>, letra por letra, e <b>Inglés grado 2</b>, con contracciones. Con la aplicación en inglés se eligen con Control + Mayúsculas + 1 y 2; con la aplicación en español, en el menú Signografía.</p>
         <ul>
           <li><b>Al escribir en grado 2</b> se anuncia el valor de cada signo y, con la barra espaciadora, la palabra entera: el punto 1456 dice «th» y, solo entre espacios, se lee «this».</li>
           <li><b>Al pegar</b> un texto en tinta en un bloque de inglés, se transcribe con la signografía de ese bloque.</li>
@@ -4020,7 +4020,7 @@ const EN_SIGN = {"signo de mayúscula":"capital sign",
 "número":"number",
 "estilo":"style"};
 const EN_HTML = {"Braille inglés: integral y grado 2 (UEB)": "English braille: uncontracted and contracted (UEB)",
-"La hoja se puede escribir y leer en inglés según el <b>Unified English Braille<\/b> (reglas del ICEB, tercera edición, 2024), el código vigente en los países de habla inglesa. Hay dos signografías: <b>Inglés integral<\/b> (Control + Mayúsculas + 5), letra por letra, e <b>Inglés grado 2<\/b> (Control + Mayúsculas + 6), con contracciones.": "The page can be written and read in English according to <b>Unified English Braille<\/b> (ICEB rules, third edition, 2024), the code in use in English-speaking countries. There are two braille codes: <b>English, uncontracted<\/b> (Control + Shift + 5), letter by letter, and <b>English, contracted<\/b> or grade 2 (Control + Shift + 6).",
+"La hoja se puede escribir y leer en inglés según el <b>Unified English Braille<\/b> (reglas del ICEB, tercera edición, 2024), el código vigente en los países de habla inglesa. Hay dos signografías: <b>Inglés integral<\/b>, letra por letra, e <b>Inglés grado 2<\/b>, con contracciones. Con la aplicación en inglés se eligen con Control + Mayúsculas + 1 y 2; con la aplicación en español, en el menú Signografía.": "The page can be written and read in English according to <b>Unified English Braille<\/b> (ICEB rules, third edition, 2024), the code in use in English-speaking countries. There are two braille codes: <b>English, uncontracted<\/b>, letter by letter, and <b>English, contracted<\/b> or grade 2. With the application in English they are chosen with Control + Shift + 1 and 2; with the application in Spanish, in the Braille code menu.",
 "<b>Al escribir en grado 2<\/b> se anuncia el valor de cada signo y, con la barra espaciadora, la palabra entera: el punto 1456 dice «th» y, solo entre espacios, se lee «this».": "<b>When writing contracted braille<\/b> you hear the value of each sign and, when you press the space bar, the whole word: 1456 says “th” and, on its own between spaces, reads “this”.",
 "<b>Al pegar<\/b> un texto en tinta en un bloque de inglés, se transcribe con la signografía de ese bloque.": "<b>When you paste<\/b> print text into an English block, it is transcribed with the braille code of that block.",
 "<b>Edición › Transcribir a inglés grado 2<\/b> contrae los bloques en inglés integral. Se deshace con Edición › Deshacer la transcripción.": "<b>Edit › Transcribe into contracted English<\/b> contracts the uncontracted English blocks. It can be undone with Edit › Undo the transcription.",
@@ -4127,8 +4127,6 @@ const EN_HTML = {"Braille inglés: integral y grado 2 (UEB)": "English braille: 
 "Fuente: The Rules of Unified English Braille, tercera edición (International Council on English Braille, 2024). Las excepciones de contracción se obtuvieron con las tablas del proyecto liblouis (LGPL 2.1 o posterior) sobre la lista de frecuencias del inglés de FrequencyWords (CC BY-SA 4.0).": "Source: The Rules of Unified English Braille, third edition (International Council on English Braille, 2024). The contraction exceptions were obtained with the tables of the liblouis project (LGPL 2.1 or later) from the English frequency list of FrequencyWords (CC BY-SA 4.0).",
 "Inglés integral (UEB)": "English, uncontracted (UEB)",
 "Inglés grado 2 (UEB)": "English, contracted (UEB grade 2)",
-"Ctrl+Mayús+5": "Ctrl+Shift+5",
-"Ctrl+Mayús+6": "Ctrl+Shift+6",
 "Transcribir a inglés grado 2…": "Transcribe into contracted English…",
 "Braille inglés: signos y contracciones (UEB)": "English braille: signs and contractions (UEB)",
 "Máquina Braille Virtual":"Virtual Braille Writer",
@@ -4197,13 +4195,9 @@ const EN_HTML = {"Braille inglés: integral y grado 2 (UEB)": "English braille: 
 "Orientación horizontal":"Landscape orientation",
 "<span><u>S<\/u>ignografía<\/span>":"<span>Braille <u>c<\/u>ode<\/span>",
 "Braille integral":"Uncontracted braille (Spanish)",
-"Ctrl+Mayús+1":"Ctrl+Shift+1",
 "Estenografía (B 16-1)":"Spanish shorthand (B 16-1)",
-"Ctrl+Mayús+2":"Ctrl+Shift+2",
 "Matemáticas (Código Matemático Unificado)":"Mathematics (Unified Mathematics Code)",
-"Ctrl+Mayús+3":"Ctrl+Shift+3",
 "Química lineal (B 6-1)":"Linear chemistry (B 6-1)",
-"Ctrl+Mayús+4":"Ctrl+Shift+4",
 "<span>A<u>y<\/u>uda<\/span>":"<span><u>H<\/u>elp<\/span>",
 "Instrucciones de uso":"How to use",
 "Uso con lectores de pantalla":"Using screen readers",
@@ -4261,7 +4255,7 @@ const EN_HTML = {"Braille inglés: integral y grado 2 (UEB)": "English braille: 
 "<b>Ver › Sonido de máquina<\/b> activa o quita el sonido de las teclas, y <b>Ver › Volumen del sonido<\/b> lo sube o lo baja.":"<b>View › Machine sound<\/b> turns the sound of the keys on or off, and <b>View › Sound volume<\/b> raises or lowers it.",
 "<b>Ver › Voz de la aplicación<\/b> (<b>Control + Mayúsculas + V<\/b>) hace que la computadora lea en voz alta sin necesidad de un lector de pantalla. En Ver › Voz y velocidad se elige la voz y la velocidad de lectura, con un botón para probarlas; la elección se guarda en cada computadora.":"<b>View › Application voice<\/b> (<b>Control + Shift + V<\/b>) makes the computer read aloud without a screen reader. View › Voice and speed lets you choose the voice and the reading speed, with a button to try them; your choice is saved on each computer.",
 "Signografía":"Braille code",
-"Arriba a la derecha se indica la signografía del lugar donde está el cursor. Se cambia en el menú <b>Signografía<\/b> (Alt + S) o con <b>Control + Mayúsculas + 1 a 6<\/b>.":"The braille code in use at the cursor is shown at the top right. You can change it in the <b>Braille code<\/b> menu (Alt + C) or with <b>Control + Shift + 1 to 6<\/b>.",
+"Arriba a la derecha se indica la signografía del lugar donde está el cursor. Se cambia en el menú <b>Signografía<\/b> (Alt + S) o con <b>Control + Mayúsculas + 1 a 4<\/b>. Los números 1 a 4 corresponden siempre a las signografías del idioma de la aplicación; las de otros idiomas se eligen en el mismo menú.":"The braille code in use at the cursor is shown at the top right. You can change it in the <b>Braille code<\/b> menu (Alt + C) or with <b>Control + Shift + 1 to 4<\/b>. The numbers 1 to 4 always correspond to the braille codes of the application’s language; those of other languages are chosen in the same menu.",
 "Un documento puede mezclar signografías por <b>bloques<\/b>: un bloque es un grupo de líneas seguidas, y entre bloques de distinta signografía hay siempre una línea en blanco, como en los textos escolares. Cada bloque se lee, se revisa y se guarda con su propia signografía.":"A document can mix braille codes in <b>blocks<\/b>: a block is a group of consecutive lines, and there is always a blank line between blocks with different codes, as in school texts. Each block is read, checked and saved with its own braille code.",
 "Si cambias de signografía en el punto de escritura, la aplicación deja la línea en blanco y empieza un bloque nuevo. Lo escrito antes conserva su signografía.":"If you change the braille code at the writing point, the application leaves the line blank and starts a new block. What was written before keeps its code.",
 "Si pones el cursor dentro de un bloque ya escrito (con las flechas) y cambias de signografía, ese bloque pasa a la nueva. Sirve para corregir un bloque escrito con la signografía equivocada.":"If you place the cursor inside a block that is already written (with the arrows) and change the braille code, that block changes to the new one. This is useful for correcting a block written with the wrong code.",
@@ -4324,7 +4318,7 @@ const EN_HTML = {"Braille inglés: integral y grado 2 (UEB)": "English braille: 
 "<b>Flechas:<\/b> leer · <b>Control + flechas:<\/b> palabra por palabra · <b>Control + Fin:<\/b> punto de escritura":"<b>Arrows:<\/b> read · <b>Control + arrows:<\/b> word by word · <b>Control + End:<\/b> writing point",
 "<b>Mayúsculas + flechas:<\/b> seleccionar · <b>Control + A:<\/b> seleccionar todo":"<b>Shift + arrows:<\/b> select · <b>Control + A:<\/b> select all",
 "<b>Control + X / C / V:<\/b> cortar, copiar y pegar · <b>Escape:<\/b> cancelar la selección":"<b>Control + X / C / V:<\/b> cut, copy and paste · <b>Escape:<\/b> cancel the selection",
-"<b>Control + Mayúsculas + 1 a 6:<\/b> braille integral, estenografía, matemáticas, química, inglés integral o inglés grado 2":"<b>Control + Shift + 1 to 6:<\/b> uncontracted Spanish braille, shorthand, mathematics, chemistry, uncontracted English or contracted English",
+"<b>Control + Mayúsculas + 1 a 4:<\/b> con la aplicación en español, braille integral, estenografía, matemáticas o química; en inglés, inglés integral, inglés grado 2, matemáticas o química":"<b>Control + Shift + 1 to 4:<\/b> with the application in English, uncontracted English, contracted English, mathematics or chemistry; in Spanish, uncontracted Spanish braille, shorthand, mathematics or chemistry",
 "<b>Control + Más / Menos / 0:<\/b> aumentar, reducir o restablecer el zoom · <b>Control + Mayúsculas + C:<\/b> fondo oscuro · <b>Control + Mayúsculas + V:<\/b> voz de la aplicación · <b>Alt + L:<\/b> mostrar la hoja en la línea braille sí o no · <b>Alt + Mayúsculas + L:<\/b> celdas exactas sí o no":"<b>Control + Plus / Minus / 0:<\/b> zoom in, zoom out or reset the zoom · <b>Control + Shift + C:<\/b> dark background · <b>Control + Shift + V:<\/b> application voice · <b>Alt + L:<\/b> show the page on the braille display, on or off · <b>Alt + Shift + L:<\/b> exact cells, on or off",
 "<b>F7:<\/b> siguiente problema de escritura · <b>Mayúsculas + F7:<\/b> problema anterior":"<b>F7:<\/b> next writing problem · <b>Shift + F7:<\/b> previous problem",
 "<b>Control + B:<\/b> buscar · <b>F9:<\/b> buscar siguiente · <b>Mayúsculas + F9:<\/b> buscar anterior · <b>Control + I:<\/b> ir a la hoja":"<b>Control + F:<\/b> find · <b>F9:<\/b> find next · <b>Shift + F9:<\/b> find previous · <b>Control + G:<\/b> go to page",
@@ -4653,7 +4647,7 @@ const EN_HTML = {"Braille inglés: integral y grado 2 (UEB)": "English braille: 
 "‐ guion químico (partición)":"‐ chemical hyphen (line division)",
 "Fuente: Comisión Braille Española (ONCE), Documento técnico B 6-1, <i>Signografía braille para química lineal<\/i>, versión 1, 2014.":"Source: Comisión Braille Española (ONCE), Documento técnico B 6-1, <i>Signografía braille para química lineal<\/i>, version 1, 2014.",
 "Estenografía española":"Spanish shorthand (estenografía)",
-"Con <b>Signografía › Estenografía<\/b> (Control + Mayúsculas + 2) la hoja se lee según el documento técnico B 16-1 de la Comisión Braille Española, <i>Estenografía española y criterios didácticos para su aprendizaje<\/i> (versión 3, 2025-2026). Se aplica todo a la vez: palabras abreviadas del listado y sus variantes, principios, terminaciones, secuencias, contracciones y los usos del punto 5.":"With <b>Braille code › Spanish shorthand<\/b> (Control + Shift + 2) the page is read according to technical document B 16-1 of the Spanish Braille Commission, <i>Estenografía española y criterios didácticos para su aprendizaje<\/i> (version 3, 2025-2026). Everything is applied together: the abbreviated words in the list and their variants, beginnings, endings, sequences, contractions and the uses of dot 5.",
+"Con <b>Signografía › Estenografía<\/b> (Control + Mayúsculas + 2) la hoja se lee según el documento técnico B 16-1 de la Comisión Braille Española, <i>Estenografía española y criterios didácticos para su aprendizaje<\/i> (versión 3, 2025-2026). Se aplica todo a la vez: palabras abreviadas del listado y sus variantes, principios, terminaciones, secuencias, contracciones y los usos del punto 5.":"With <b>Braille code › Spanish shorthand<\/b> the page is read according to technical document B 16-1 of the Spanish Braille Commission, <i>Estenografía española y criterios didácticos para su aprendizaje<\/i> (version 3, 2025-2026). Everything is applied together: the abbreviated words in the list and their variants, beginnings, endings, sequences, contractions and the uses of dot 5.",
 "Cómo funciona en la aplicación":"How it works in the application",
 "Al terminar cada palabra con la barra espaciadora se oye la palabra en tinta. Las flechas, F4 y F8 leen el texto desarrollado.":"When you finish each word with the space bar, you hear the word in print. The arrows, F4 and F8 read the expanded text.",
 "Cuando un signo puede leerse de varias maneras (por ejemplo, x es <i>ex-<\/i>, <i>on<\/i> o la letra x), la aplicación elige la palabra que se escribe así según las normas del manual y, si hay varias, la más frecuente en español.":"When a sign can be read in several ways (for example, x is <i>ex-<\/i>, <i>on<\/i> or the letter x), the application chooses the word that is written that way according to the rules in the manual and, if there are several, the most frequent one in Spanish.",
@@ -6607,7 +6601,10 @@ document.addEventListener('pointerdown', ()=>{ altArmed=false; }, true);
 const ACCEL_LANG = {es:{KeyA:'mbFile', KeyE:'mbEdit', KeyV:'mbView', KeyO:'mbFormat', KeyS:'mbSign', KeyY:'mbHelp'}, en:{KeyF:'mbFile', KeyE:'mbEdit', KeyV:'mbView', KeyO:'mbFormat', KeyC:'mbSign', KeyH:'mbHelp'}};
 /* Guardar, Buscar e Ir a: los de Word en cada idioma (Control + G, B, I en español; S, F, G en inglés) */
 const CTRL_LANG = {es:{save:'KeyG', find:'KeyB', go:'KeyI'}, en:{save:'KeyS', find:'KeyF', go:'KeyG'}};
-const GRADE_KEYS = {Digit1:'integral', Digit2:'steno', Digit3:'math', Digit4:'chem', Numpad1:'integral', Numpad2:'steno', Numpad3:'math', Numpad4:'chem', Digit5:'en1', Digit6:'en2', Numpad5:'en1', Numpad6:'en2'};
+const GRADE_ORDER = {es:['integral','steno','math','chem'], en:['en1','en2','math','chem']};
+/* Control + Mayúsculas + 1, 2, 3…: siempre las signografías del idioma de la aplicación (1, integral; 2, contraído; 3, matemáticas; 4, química).
+   Al añadir un idioma basta con poner aquí su lista; las signografías de los demás idiomas quedan en el menú, sin atajo. */
+const gradeKey = code => { const k = /^(?:Digit|Numpad)([1-9])$/.exec(code||''); return k ? GRADE_ORDER[LANG][k[1]-1] : undefined; };
 window.addEventListener('keydown', e=>{
   if (!$('exitScreen').hidden) return;                                          // pantalla de salida: teclado normal
   if (e.key==='Escape' && readingAll){ e.preventDefault(); stopReading(); return; }
@@ -6632,7 +6629,7 @@ window.addEventListener('keydown', e=>{
     if (e.code===CTRL_LANG[LANG].go && !e.shiftKey){ e.preventDefault(); closeMenus(); if (!e.repeat) openGo(); return; }      // como en Word en español (Ir a)
   }
   if (e.key==='F9' && !e.ctrlKey && !e.altKey && !e.metaKey){ e.preventDefault(); closeMenus(); if (!e.repeat) findAgain(e.shiftKey ? -1 : 1); return; }
-  if ((e.ctrlKey || e.metaKey) && e.shiftKey && !e.altKey && GRADE_KEYS[e.code]){ e.preventDefault(); closeMenus(); setGrade(GRADE_KEYS[e.code]); return; }
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && !e.altKey && gradeKey(e.code)){ e.preventDefault(); closeMenus(); setGrade(gradeKey(e.code)); return; }
   if (e.target && e.target.closest && e.target.closest('#menubar')) return;        // la barra de menús maneja sus teclas
   if (e.target && (e.target.tagName==='SELECT' || e.target.tagName==='INPUT')) return;
   if (e.key==='F2'){ e.preventDefault(); setView(view==='ink'?'braille':'ink'); return; }
@@ -8866,6 +8863,12 @@ const KEYSHORT = {mbFile:['Alt+A','Alt+F'], mbSign:['Alt+S','Alt+C'], mbHelp:['A
 function syncLang(){
   const en = isEN();
   applyPageLang();
+  /* menú Signografía: primero las del idioma de la aplicación, con su atajo; después las demás */
+  { const ul = $('mSign'), own = GRADE_ORDER[LANG], li = g => ul.querySelector('[data-grade="'+g+'"]').parentNode;
+    const all = [...ul.querySelectorAll('[data-grade]')].map(b=>b.dataset.grade), sep = ul.querySelector('[role="separator"]');
+    own.forEach(g=>ul.appendChild(li(g))); ul.appendChild(sep); all.filter(g=>!own.includes(g)).forEach(g=>ul.appendChild(li(g)));
+    all.forEach(g=>{ const b = li(g).querySelector('button'), n = own.indexOf(g)+1; b.querySelector('.sc').textContent = n ? (en ? 'Ctrl+Shift+' : 'Ctrl+Mayús+')+n : '';
+      if (n) b.setAttribute('aria-keyshortcuts', 'Control+Shift+'+n); else b.removeAttribute('aria-keyshortcuts'); }); }
   for (const k in KEYSHORT){ const b = $(k) && k.startsWith('mb') ? $(k) : document.querySelector('[data-cmd="'+k+'"]'); if (b) b.setAttribute('aria-keyshortcuts', KEYSHORT[k][en ? 1 : 0]); }
   [['langEs',!en],['langEn',en]].forEach(([c,on])=>{ const b = document.querySelector('[data-cmd="'+c+'"]'); b.setAttribute('aria-checked', on); b.querySelector('.chk').textContent = on ? '●' : ''; });
 }
