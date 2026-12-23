@@ -186,6 +186,12 @@ select{font:inherit;font-size:13px;padding:6px 8px;border-radius:8px;border:1px 
 .menu .chk{width:1em;text-align:center;flex:none}
 .menu .sc{margin-left:auto;padding-left:20px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
 .menu [role="separator"]{height:1px;background:var(--line);margin:5px 4px}
+/* Submenú (Ver › Idioma de la aplicación): al costado; en pantallas angostas, debajo de su opción */
+.has-sub{position:relative}
+.submenu{top:auto;bottom:-6px;left:calc(100% + 2px);min-width:170px}
+.menu button[aria-expanded="true"]{background:var(--accent);color:var(--paper)}
+.menu button[aria-expanded="true"] .sc{color:var(--paper)}
+@media (max-width:760px){.submenu{position:static;box-shadow:none;margin:4px 0 4px 24px}}
 
 /* Selección */
 .ink .sel{background:var(--accent);color:var(--paper)}
@@ -337,8 +343,9 @@ dialog input[type="text"]:focus-visible{outline:2px solid var(--accent);outline-
           <li role="none"><button role="menuitem" tabindex="-1" data-cmd="zoomOut" aria-keyshortcuts="Control+Minus"><span class="chk"></span>Reducir zoom<span class="sc">Ctrl+−</span></button></li>
           <li role="none"><button role="menuitem" tabindex="-1" data-cmd="zoomReset" aria-keyshortcuts="Control+0"><span class="chk"></span><span id="zoomLbl">Zoom normal (100 %)</span><span class="sc">Ctrl+0</span></button></li>
           <li role="separator"></li>
-          <li role="none"><button role="menuitemradio" tabindex="-1" data-cmd="langEs" aria-checked="true" lang="es"><span class="chk" aria-hidden="true">●</span>Idioma: español</button></li>
-          <li role="none"><button role="menuitemradio" tabindex="-1" data-cmd="langEn" aria-checked="false" lang="en"><span class="chk" aria-hidden="true"></span>Language: English</button></li>
+          <li role="none" class="has-sub"><button role="menuitem" tabindex="-1" id="mbLang" aria-haspopup="menu" aria-expanded="false" aria-controls="mLang"><span class="chk" aria-hidden="true"></span>Idioma de la aplicación<span class="sc" aria-hidden="true">▸</span></button>
+            <ul class="menu submenu" role="menu" id="mLang" aria-label="Idioma de la aplicación" hidden></ul>
+          </li>
         </ul>
       </li>
       <li role="none"><button class="mb" role="menuitem" id="mbFormat" aria-haspopup="menu" aria-expanded="false" aria-controls="mFormat" aria-keyshortcuts="Alt+O" tabindex="-1"><span>F<u>o</u>rmato</span></button>
@@ -442,7 +449,7 @@ dialog input[type="text"]:focus-visible{outline:2px solid var(--accent);outline-
           <li><b>Control + Más</b> y <b>Control + Menos</b> aumentan o reducen el zoom de 10 en 10, hasta 200 %. <b>Control + 0</b> vuelve al tamaño normal. También están en el menú Ver.</li>
           <li><b>Ver › Sonido de máquina</b> activa o quita el sonido de las teclas, y <b>Ver › Volumen del sonido</b> lo sube o lo baja.</li>
           <li><b>Ver › Voz de la aplicación</b> (<b>Control + Mayúsculas + V</b>) hace que la computadora lea en voz alta sin necesidad de un lector de pantalla. En Ver › Voz y velocidad se elige la voz y la velocidad de lectura, con un botón para probarlas; la elección se guarda en cada computadora.</li>
-          <li><b>Ver › Idioma</b> cambia los menús, los mensajes y esta ayuda entre español e inglés, sin perder lo escrito. La primera vez se toma el idioma del sistema; después se recuerda el elegido. En inglés cambian algunos atajos: Guardar es Control + S; Buscar, Control + F, e Ir a la hoja, Control + G. El idioma del braille se elige aparte, en el menú Signografía.</li>
+          <li><b>Ver › Idioma de la aplicación</b> abre un submenú con los idiomas disponibles y cambia los menús, los mensajes y esta ayuda entre español e inglés, sin perder lo escrito. La primera vez se toma el idioma del sistema; después se recuerda el elegido. En inglés cambian algunos atajos: Guardar es Control + S; Buscar, Control + F, e Ir a la hoja, Control + G. El idioma del braille se elige aparte, en el menú Signografía.</li>
         </ul>
         <h4>Signografía</h4>
         <ul>
@@ -4019,7 +4026,8 @@ const EN_SIGN = {"signo de mayúscula":"capital sign",
 "después de Cristo":"after Christ",
 "número":"number",
 "estilo":"style"};
-const EN_HTML = {"Braille inglés: integral y grado 2 (UEB)": "English braille: uncontracted and contracted (UEB)",
+const EN_HTML = {"Idioma de la aplicación":"Application language",
+"Braille inglés: integral y grado 2 (UEB)": "English braille: uncontracted and contracted (UEB)",
 "La hoja se puede escribir y leer en inglés según el <b>Unified English Braille<\/b> (reglas del ICEB, tercera edición, 2024), el código vigente en los países de habla inglesa. Hay dos signografías: <b>Inglés integral<\/b>, letra por letra, e <b>Inglés grado 2<\/b>, con contracciones. Con la aplicación en inglés se eligen con Control + Mayúsculas + 1 y 2; con la aplicación en español, en el menú Signografía.": "The page can be written and read in English according to <b>Unified English Braille<\/b> (ICEB rules, third edition, 2024), the code in use in English-speaking countries. There are two braille codes: <b>English, uncontracted<\/b>, letter by letter, and <b>English, contracted<\/b> or grade 2. With the application in English they are chosen with Control + Shift + 1 and 2; with the application in Spanish, in the Braille code menu.",
 "<b>Al escribir en grado 2<\/b> se anuncia el valor de cada signo y, con la barra espaciadora, la palabra entera: el punto 1456 dice «th» y, solo entre espacios, se lee «this».": "<b>When writing contracted braille<\/b> you hear the value of each sign and, when you press the space bar, the whole word: 1456 says “th” and, on its own between spaces, reads “this”.",
 "<b>Al pegar<\/b> un texto en tinta en un bloque de inglés, se transcribe con la signografía de ese bloque.": "<b>When you paste<\/b> print text into an English block, it is transcribed with the braille code of that block.",
@@ -4782,14 +4790,14 @@ const EN_HTML = {"Braille inglés: integral y grado 2 (UEB)": "English braille: 
 "de":"of",
 "Última":"Last",
 "Palabras abreviadas en un solo carácter":"Words abbreviated to a single character",
-"<b>Ver › Idioma<\/b> cambia los menús, los mensajes y esta ayuda entre español e inglés, sin perder lo escrito. La primera vez se toma el idioma del sistema; después se recuerda el elegido. En inglés cambian algunos atajos: Guardar es Control + S; Buscar, Control + F, e Ir a la hoja, Control + G. El idioma del braille se elige aparte, en el menú Signografía.":"<b>View › Language<\/b> switches the menus, the messages and this help between Spanish and English, without losing what you have written. The first time, the system language is used; after that, your choice is remembered. Some shortcuts are different in Spanish: Save is Control + G; Find, Control + B, and Go to page, Control + I. The language of the braille is chosen separately, in the Braille code menu."};
+"<b>Ver › Idioma de la aplicación<\/b> abre un submenú con los idiomas disponibles y cambia los menús, los mensajes y esta ayuda entre español e inglés, sin perder lo escrito. La primera vez se toma el idioma del sistema; después se recuerda el elegido. En inglés cambian algunos atajos: Guardar es Control + S; Buscar, Control + F, e Ir a la hoja, Control + G. El idioma del braille se elige aparte, en el menú Signografía.":"<b>View › Application language<\/b> opens a submenu with the available languages and switches the menus, the messages and this help between Spanish and English, without losing what you have written. The first time, the system language is used; after that, your choice is remembered. Some shortcuts are different in Spanish: Save is Control + G; Find, Control + B, and Go to page, Control + I. The language of the braille is chosen separately, in the Braille code menu."};
 /* ======================================================================
    IDIOMAS DE LA INTERFAZ (español e inglés)
    El programa está escrito en español; cada texto se traduce al mostrarse o al decirse.
    · TXL(texto): mensajes del programa (EN_MSG).   · SGL(lectura): nombres de los signos y lectura de las celdas.
    · applyLang(): menús, cuadros y ayuda de la página (EN_HTML), sin recargar ni perder lo escrito.
    Si falta una traducción, queda el texto en español. Las celdas y los archivos no dependen del idioma.
-   La primera vez se toma el idioma del sistema (navegador); después vale el elegido en Ver › Idioma.
+   La primera vez se toma el idioma del sistema (navegador); después vale el elegido en Ver › Idioma de la aplicación.
    Quien ya usaba la aplicación en español la sigue teniendo en español hasta que lo cambie.
    ====================================================================== */
 const LANG_KEY = 'perkins-virtual-v1-lang';
@@ -8830,9 +8838,14 @@ function copyBraille(){
 const TOPS = [...document.querySelectorAll('#menubar .mb')];
 const menuOf = top => $(top.getAttribute('aria-controls'));
 /* Opciones visibles del menú: las ocultas (como «Deshacer la transcripción» sin nada que deshacer) se saltan */
-const itemsOf = menu => [...menu.querySelectorAll('[role^="menuitem"]')].filter(b=>!b.closest('[hidden]:not(.menu)'));
+const itemsOf = menu => [...menu.querySelectorAll('[role^="menuitem"]')].filter(b=>b.closest('[role="menu"]')===menu && !b.closest('[hidden]:not(.menu)'));
 function focusTop(top){ TOPS.forEach(t=>t.tabIndex = t===top ? 0 : -1); top.focus(); }
-function closeMenus(){ TOPS.forEach(t=>{ t.setAttribute('aria-expanded','false'); menuOf(t).hidden = true; }); }
+/* Submenú: Enter, espacio o flecha derecha lo abren; Escape o flecha izquierda vuelven a su opción */
+const SUBS = [...document.querySelectorAll('.menu [aria-haspopup="menu"]')];
+function closeSub(){ SUBS.forEach(b=>{ b.setAttribute('aria-expanded','false'); menuOf(b).hidden = true; }); }
+function openSub(b, focus){ b.setAttribute('aria-expanded','true'); const m2 = menuOf(b); m2.hidden = false;
+  if (focus){ const it = itemsOf(m2); (it.find(x=>x.getAttribute('aria-checked')==='true') || it[0]).focus(); } }
+function closeMenus(){ TOPS.forEach(t=>{ t.setAttribute('aria-expanded','false'); menuOf(t).hidden = true; }); closeSub(); }
 function openMenu(top, which){
   closeMenus(); TOPS.forEach(t=>t.tabIndex = t===top ? 0 : -1);
   top.setAttribute('aria-expanded','true'); const menu = menuOf(top); menu.hidden = false;
@@ -8843,7 +8856,6 @@ function syncViewMenu(){
     b.setAttribute('aria-checked', view===v); b.querySelector('.chk').textContent = view===v ? '●' : ''; });
 }
 const COMMANDS = {
-  langEs: ()=>setLang('es'), langEn: ()=>setLang('en'),
   new: ()=>openDialog($('dlgNew')),
   open: openWork, save: ()=>saveWork(false), saveAs: ()=>saveWork(true),
   chkNext: ()=>gotoProblem(1), chkPrev: ()=>gotoProblem(-1), warnErr: toggleWarn, seqKeys: ()=>setSeqKeys(!seqKeys), vibe: ()=>{ vibe = !vibe; syncVibe(); save(); say(vibe ? TXL('Vibración activada') : TXL('Vibración desactivada')); if (vibe) buzz('release'); },
@@ -8858,7 +8870,13 @@ const COMMANDS = {
   gIntegral: ()=>setGrade('integral'), gSteno: ()=>setGrade('steno'), gMath: ()=>setGrade('math'), gChem: ()=>setGrade('chem'), gEn1: ()=>setGrade('en1'), gEn2: ()=>setGrade('en2'), toEn2: ()=>openSteno('en2'), helpUeb: ()=>openHelp('hUeb'),
   helpUse: ()=>openHelp('hUse'), helpSR: ()=>openHelp('hSR'), helpKeys: ()=>openHelp('hKeys'), helpSigns: ()=>openHelp('hSigns'), helpMath: ()=>openHelp('hMath'), helpChem: ()=>openHelp('hChem'), helpSteno: ()=>openHelp('hSteno'), helpAbout: ()=>openHelp('hAbout')
 };
-/* ---------- Ver › Idioma ---------- */
+/* ---------- Ver › Idioma de la aplicación ----------
+   Cada idioma aparece con su propio nombre. Para añadir uno: su línea aquí, su lista en GRADE_ORDER y sus textos. */
+const APP_LANGS = [['es','Español'], ['en','English']];
+APP_LANGS.forEach(([l,name])=>{
+  $('mLang').insertAdjacentHTML('beforeend', '<li role="none"><button role="menuitemradio" tabindex="-1" data-cmd="lang-'+l+'" aria-checked="false" lang="'+l+'"><span class="chk" aria-hidden="true"></span>'+name+'</button></li>');
+  COMMANDS['lang-'+l] = ()=>setLang(l);
+});
 const KEYSHORT = {mbFile:['Alt+A','Alt+F'], mbSign:['Alt+S','Alt+C'], mbHelp:['Alt+Y','Alt+H'], save:['Control+G','Control+S'], saveAs:['Control+Shift+G','Control+Shift+S'], find:['Control+B','Control+F'], goPage:['Control+I','Control+G']};
 function syncLang(){
   const en = isEN();
@@ -8870,7 +8888,7 @@ function syncLang(){
     all.forEach(g=>{ const b = li(g).querySelector('button'), n = own.indexOf(g)+1; b.querySelector('.sc').textContent = n ? (en ? 'Ctrl+Shift+' : 'Ctrl+Mayús+')+n : '';
       if (n) b.setAttribute('aria-keyshortcuts', 'Control+Shift+'+n); else b.removeAttribute('aria-keyshortcuts'); }); }
   for (const k in KEYSHORT){ const b = $(k) && k.startsWith('mb') ? $(k) : document.querySelector('[data-cmd="'+k+'"]'); if (b) b.setAttribute('aria-keyshortcuts', KEYSHORT[k][en ? 1 : 0]); }
-  [['langEs',!en],['langEn',en]].forEach(([c,on])=>{ const b = document.querySelector('[data-cmd="'+c+'"]'); b.setAttribute('aria-checked', on); b.querySelector('.chk').textContent = on ? '●' : ''; });
+  APP_LANGS.forEach(([l])=>{ const on = l===LANG, b = document.querySelector('[data-cmd="lang-'+l+'"]'); b.setAttribute('aria-checked', on); b.querySelector('.chk').textContent = on ? '●' : ''; });
 }
 function setLang(l){
   if (l!==LANG){
@@ -9048,7 +9066,11 @@ TOPS.forEach((top, i)=>{
   });
   const menu = menuOf(top);
   menu.addEventListener('keydown', e=>{
-    const items = itemsOf(menu), at = items.indexOf(document.activeElement), k = e.key;
+    const sub = e.target.closest('.submenu'), parent = sub && document.querySelector('[aria-controls="'+sub.id+'"]');
+    const items = itemsOf(sub || menu), at = items.indexOf(document.activeElement), k = e.key;
+    if (sub && (k==='ArrowLeft' || k==='Escape')){ e.preventDefault(); e.stopPropagation(); closeSub(); parent.focus(); return; }
+    if (sub && k==='ArrowRight'){ e.preventDefault(); return; }
+    if (!sub && items[at] && items[at].getAttribute('aria-haspopup')==='menu' && (k==='ArrowRight' || k==='Enter' || k===' ')){ e.preventDefault(); openSub(items[at], true); return; }
     if (k==='ArrowDown'){ e.preventDefault(); items[(at+1) % items.length].focus(); }
     else if (k==='ArrowUp'){ e.preventDefault(); items[(at-1+items.length) % items.length].focus(); }
     else if (k==='Home'){ e.preventDefault(); items[0].focus(); }
@@ -9062,7 +9084,9 @@ TOPS.forEach((top, i)=>{
       const order = items.slice(at+1).concat(items.slice(0, at+1));
       const hit = order.find(b=>b.textContent.trim().toLowerCase().startsWith(L)); if (hit) hit.focus(); }
   });
-  menu.addEventListener('click', e=>{ const b = e.target.closest('[data-cmd]'); if (b) runCmd(b.dataset.cmd); });
+  menu.addEventListener('click', e=>{ const p2 = e.target.closest('[aria-haspopup]'); if (p2 && menu.contains(p2)){ if (p2.getAttribute('aria-expanded')==='true') closeSub(); else openSub(p2, true); return; }
+    const b = e.target.closest('[data-cmd]'); if (b) runCmd(b.dataset.cmd); });
+  menu.addEventListener('focusin', e=>{ if (!e.target.closest('.has-sub')) closeSub(); });      // al pasar a otra opción se cierra el submenú
 });
 document.addEventListener('pointerdown', e=>{ if (!e.target.closest('#menubar')) closeMenus(); }, true);
 $('menubar').addEventListener('focusout', e=>{ if (!$('menubar').contains(e.relatedTarget)) setTimeout(()=>{ if (!$('menubar').contains(document.activeElement)) closeMenus(); }, 0); });

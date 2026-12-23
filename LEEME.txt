@@ -12,7 +12,8 @@ pregunta si se quieren guardar los cambios.
 
 
 La interfaz está en español y en inglés: la primera vez toma el idioma del
-sistema y se cambia en Ver > Idioma (View > Language).
+sistema y se cambia en Ver > Idioma de la aplicación
+(View > Application language).
 
 Signografías: braille integral español, estenografía (B 16-1), matemáticas (CMU),
 química lineal (B 6-1) e inglés integral y grado 2 (Unified English Braille, 2024).
