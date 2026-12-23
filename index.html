@@ -1988,7 +1988,7 @@ dialog input[type="text"]:focus-visible{outline:2px solid var(--accent);outline-
           <li><b>Al escribir en grado 2</b> se anuncia el valor de cada signo y, con la barra espaciadora, la palabra entera: el punto 1456 dice «th» y, solo entre espacios, se lee «this».</li>
           <li><b>Al pegar</b> un texto en tinta en un bloque de inglés, se transcribe con la signografía de ese bloque.</li>
           <li><b>Edición › Transcribir a inglés grado 2</b> contrae los bloques en inglés integral. Se deshace con Edición › Deshacer la transcripción.</li>
-          <li><b>F7</b> avisa de los signos que no existen, los signos de número o de mayúscula sin nada detrás y los paréntesis o comillas sin pareja. En grado 2 sugiere las contracciones que faltan.</li>
+          <li><b>F7</b> avisa de los signos que no existen, los signos de número o de mayúscula sin nada detrás y los paréntesis o comillas sin pareja. En inglés integral reconoce también el paréntesis del código anterior (2356) y dice cuál es el actual: 5 – 126 para abrir y 5 – 345 para cerrar. En grado 2 sugiere las contracciones que faltan.</li>
           <li>El número lleva el signo 3456, y el punto decimal es 256. Después de un número, las letras de la a a la j llevan el signo de grado 1 (56).</li>
           <li>En grado 2, una letra sola que no sea a, i u o lleva delante el signo de grado 1 (56), porque sin él se lee como palabra: b es «but» y 56 – b es la letra b.</li>
         </ul>
@@ -4032,7 +4032,7 @@ const EN_HTML = {"Idioma de la aplicación":"Application language",
 "<b>Al escribir en grado 2<\/b> se anuncia el valor de cada signo y, con la barra espaciadora, la palabra entera: el punto 1456 dice «th» y, solo entre espacios, se lee «this».": "<b>When writing contracted braille<\/b> you hear the value of each sign and, when you press the space bar, the whole word: 1456 says “th” and, on its own between spaces, reads “this”.",
 "<b>Al pegar<\/b> un texto en tinta en un bloque de inglés, se transcribe con la signografía de ese bloque.": "<b>When you paste<\/b> print text into an English block, it is transcribed with the braille code of that block.",
 "<b>Edición › Transcribir a inglés grado 2<\/b> contrae los bloques en inglés integral. Se deshace con Edición › Deshacer la transcripción.": "<b>Edit › Transcribe into contracted English<\/b> contracts the uncontracted English blocks. It can be undone with Edit › Undo the transcription.",
-"<b>F7<\/b> avisa de los signos que no existen, los signos de número o de mayúscula sin nada detrás y los paréntesis o comillas sin pareja. En grado 2 sugiere las contracciones que faltan.": "<b>F7<\/b> points out signs that do not exist, number or capital signs with nothing after them, and unpaired parentheses or quotation marks. In contracted braille it suggests missing contractions.",
+"<b>F7<\/b> avisa de los signos que no existen, los signos de número o de mayúscula sin nada detrás y los paréntesis o comillas sin pareja. En inglés integral reconoce también el paréntesis del código anterior (2356) y dice cuál es el actual: 5 – 126 para abrir y 5 – 345 para cerrar. En grado 2 sugiere las contracciones que faltan.": "<b>F7<\/b> points out signs that do not exist, number or capital signs with nothing after them, and unpaired parentheses or quotation marks. In uncontracted English it also recognizes the parenthesis of the former code (2356) and tells you the current one: 5 – 126 to open and 5 – 345 to close. In contracted braille it suggests missing contractions.",
 "El número lleva el signo 3456, y el punto decimal es 256. Después de un número, las letras de la a a la j llevan el signo de grado 1 (56).": "A number has the number sign 3456, and the decimal point is 256. After a number, the letters a to j take the grade 1 sign (56).",
 "En grado 2, una letra sola que no sea a, i u o lleva delante el signo de grado 1 (56), porque sin él se lee como palabra: b es «but» y 56 – b es la letra b.": "In contracted braille, a single letter other than a, i or o has the grade 1 sign (56) in front, because without it the letter is read as a word: b is “but” and 56 – b is the letter b.",
 ". punto": ". full stop",
@@ -7797,6 +7797,17 @@ function checkEnglish(cells, st, g){
     if (PAIRS[t]) st.del.push({line:st.line, a:i, b:i+1, t});
     else if (CLOSE[t]){ const k = st.del.map(x=>x.t).lastIndexOf(CLOSE[t]); if (k>=0) st.del.splice(k,1); else add(i,i+1,TXL('Falta el signo de apertura de ')+NAME[CLOSE[t]]+'.'); }
   });
+  /* Integral: el 2356 usado como paréntesis, como en el código inglés anterior (abría y cerraba con el mismo signo).
+     Tras una cifra y sin paréntesis abierto es el signo de prima o de pies (6′) y no se avisa. */
+  if (g==='en1'){
+    items.forEach((it,i)=>{
+      if (it.t!=='′') return;
+      const pv = cells[i-1], nx = cells[i+1], blankB = pv===undefined || pv===0, blankA = nx===undefined || nx===0;
+      const say = (es,en)=>add(i,i+1,LL('Los puntos 2356 eran el paréntesis en el código inglés anterior. En el actual, UEB, el paréntesis '+es+'.','Dots 2356 were the parenthesis in the former English code. In the current one, UEB, the '+en+'.'));
+      if (!blankA && (blankB || /^[“‘\[{—-]$/.test((items[i-1]||{}).t||'')) && !st.old){ st.old = 1; say('se abre con 5, 126','opening parenthesis is 5, 126'); }
+      else if (!blankB && (st.old || !/\d$/.test((items[i-1]||{}).t||''))){ st.old = 0; say('se cierra con 5, 345','closing parenthesis is 5, 345'); }
+    });
+  }
   /* contracciones que faltan: la palabra leída se vuelve a escribir y se compara */
   if (g==='en2' && plain && !P.length){
     for (let a=0;a<cells.length;){
