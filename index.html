@@ -1988,7 +1988,7 @@ dialog input[type="text"]:focus-visible{outline:2px solid var(--accent);outline-
           <li><b>Al escribir en grado 2</b> se anuncia el valor de cada signo y, con la barra espaciadora, la palabra entera: el punto 1456 dice «th» y, solo entre espacios, se lee «this».</li>
           <li><b>Al pegar</b> un texto en tinta en un bloque de inglés, se transcribe con la signografía de ese bloque.</li>
           <li><b>Edición › Transcribir a inglés grado 2</b> contrae los bloques en inglés integral. Se deshace con Edición › Deshacer la transcripción.</li>
-          <li><b>F7</b> avisa de los signos que no existen, los signos de número o de mayúscula sin nada detrás y los paréntesis o comillas sin pareja. En inglés integral reconoce también el paréntesis del código anterior (2356) y dice cuál es el actual: 5 – 126 para abrir y 5 – 345 para cerrar. En grado 2 sugiere las contracciones que faltan.</li>
+          <li><b>F7</b> avisa de los signos que no existen, los signos de número o de mayúscula sin nada detrás y los paréntesis o comillas sin pareja. En las mayúsculas avisa si falta cerrar un pasaje, si conviene el signo de pasaje y si se usó el 46 del español. En inglés integral reconoce también el paréntesis del código anterior (2356) y dice cuál es el actual: 5 – 126 para abrir y 5 – 345 para cerrar. En grado 2 sugiere las contracciones que faltan.</li>
           <li>El número lleva el signo 3456, y el punto decimal es 256. Después de un número, las letras de la a a la j llevan el signo de grado 1 (56).</li>
           <li>En grado 2, una letra sola que no sea a, i u o lleva delante el signo de grado 1 (56), porque sin él se lee como palabra: b es «but» y 56 – b es la letra b.</li>
         </ul>
@@ -4032,7 +4032,7 @@ const EN_HTML = {"Idioma de la aplicación":"Application language",
 "<b>Al escribir en grado 2<\/b> se anuncia el valor de cada signo y, con la barra espaciadora, la palabra entera: el punto 1456 dice «th» y, solo entre espacios, se lee «this».": "<b>When writing contracted braille<\/b> you hear the value of each sign and, when you press the space bar, the whole word: 1456 says “th” and, on its own between spaces, reads “this”.",
 "<b>Al pegar<\/b> un texto en tinta en un bloque de inglés, se transcribe con la signografía de ese bloque.": "<b>When you paste<\/b> print text into an English block, it is transcribed with the braille code of that block.",
 "<b>Edición › Transcribir a inglés grado 2<\/b> contrae los bloques en inglés integral. Se deshace con Edición › Deshacer la transcripción.": "<b>Edit › Transcribe into contracted English<\/b> contracts the uncontracted English blocks. It can be undone with Edit › Undo the transcription.",
-"<b>F7<\/b> avisa de los signos que no existen, los signos de número o de mayúscula sin nada detrás y los paréntesis o comillas sin pareja. En inglés integral reconoce también el paréntesis del código anterior (2356) y dice cuál es el actual: 5 – 126 para abrir y 5 – 345 para cerrar. En grado 2 sugiere las contracciones que faltan.": "<b>F7<\/b> points out signs that do not exist, number or capital signs with nothing after them, and unpaired parentheses or quotation marks. In uncontracted English it also recognizes the parenthesis of the former code (2356) and tells you the current one: 5 – 126 to open and 5 – 345 to close. In contracted braille it suggests missing contractions.",
+"<b>F7<\/b> avisa de los signos que no existen, los signos de número o de mayúscula sin nada detrás y los paréntesis o comillas sin pareja. En las mayúsculas avisa si falta cerrar un pasaje, si conviene el signo de pasaje y si se usó el 46 del español. En inglés integral reconoce también el paréntesis del código anterior (2356) y dice cuál es el actual: 5 – 126 para abrir y 5 – 345 para cerrar. En grado 2 sugiere las contracciones que faltan.": "<b>F7<\/b> points out signs that do not exist, number or capital signs with nothing after them, and unpaired parentheses or quotation marks. For capitals, it tells you when a passage is not closed, when the passage sign should be used and when the Spanish sign 46 was used. In uncontracted English it also recognizes the parenthesis of the former code (2356) and tells you the current one: 5 – 126 to open and 5 – 345 to close. In contracted braille it suggests missing contractions.",
 "El número lleva el signo 3456, y el punto decimal es 256. Después de un número, las letras de la a a la j llevan el signo de grado 1 (56).": "A number has the number sign 3456, and the decimal point is 256. After a number, the letters a to j take the grade 1 sign (56).",
 "En grado 2, una letra sola que no sea a, i u o lleva delante el signo de grado 1 (56), porque sin él se lee como palabra: b es «but» y 56 – b es la letra b.": "In contracted braille, a single letter other than a, i or o has the grade 1 sign (56) in front, because without it the letter is read as a word: b is “but” and 56 – b is the letter b.",
 ". punto": ". full stop",
@@ -7786,9 +7786,43 @@ function checkEnglish(cells, st, g){
   const PAIRS = {'(':')','[':']','{':'}','“':'”'}, CLOSE = {')':'(',']':'[','}':'{','”':'“'};
   const NAME = {'(':LL('paréntesis','parenthesis'),'[':LL('corchete','square bracket'),'{':LL('llave','brace'),'“':LL('comillas','quotation mark')};
   let plain = true;
+  /* Mayúsculas (UEB, sección 8) */
+  const li = doc.lines.indexOf(cells), first = items.find(it=>it.t!==' ');
+  if (li>=0 && first && blockStart(li)===li){                       // bloque nuevo: el pasaje anterior debía cerrarse o abrirse de nuevo
+    if (st.capPass && !(first && first.sig==='CAPS')){ P.push(st.capPass); st.capPass = null; }
+    st.capRun = null;
+  }
+  const C46 = m('46'), skip46 = new Set();
+  items.forEach((it,i)=>{
+    if (it.sig==='CAPS') st.capPass = {line:st.line, a:i, b:i+3, level:'error', msg:LL('Falta cerrar el pasaje en mayúsculas: abre con 6, 6, 6 y se cierra con 6, 3.','The capitals passage is not closed: it opens with 6, 6, 6 and closes with 6, 3.')};
+    else if (it.sig==='/CAP') st.capPass = null;
+    /* 46 como mayúscula, por costumbre del español; una letra griega va sola (α) y no se avisa */
+    if (cells[i]!==C46 || skip46.has(i) || !(it.sig==='Gr' || it.unk)) return;
+    if (i>0 && cells[i-1]!==0 && !/^[“‘(\[{—-]$/.test((items[i-1]||{}).t || (items[i-2]||{}).t || '')) return;
+    const L = c => !!(UEB.ALPHA[c] || UEB.STRONG[c]), dbl = cells[i+1]===C46;
+    if (dbl ? L(cells[i+2]) : (L(cells[i+1]) && (L(cells[i+2]) || UEB.STRONG[cells[i+1]]))){
+      if (dbl) skip46.add(i+1);
+      add(i, i+(dbl?2:1), dbl ? LL('En inglés, la palabra en mayúsculas lleva 6, 6 delante. 46, 46 es el signo del español.','In English, a word in capitals has 6, 6 in front. 46, 46 is the Spanish sign.')
+        : LL('En inglés, el signo de mayúscula es el punto 6. El 46 es el del español.','In English, the capital sign is dot 6. 46 is the Spanish one.'));
+      skip46.add(i);
+    }
+  });
+  /* tres palabras seguidas o más, cada una con su 6-6 */
+  if (li>=0) for (let a=0;a<cells.length;){
+    if (cells[a]===0){ a++; continue; }
+    let b = a; while (b<cells.length && cells[b]!==0) b++;
+    const seg = items.slice(a,b), w = seg.map(it=>it.t||'').join('').replace(/[^\p{L}]/gu,''), pass = st.capPass || seg.some(it=>/^(CAPS|\/CAP)$/.test(it.sig||''));
+    if (pass || (w && w!==w.toUpperCase())) st.capRun = null;
+    else if (w){
+      const R = st.capRun = st.capRun || {n:0, two:0, line:st.line, a, b};
+      R.n++; if (seg.some(it=>it.sig==='CAP')) R.two++;
+      if (R.n>=3 && R.two>=2 && !R.told){ R.told = true; P.push({line:R.line, a:R.a, b:R.b, level:'sug', msg:LL('Con tres palabras seguidas o más en mayúsculas se usa el signo de pasaje: 6, 6, 6 delante de la primera y 6, 3 después de la última.','With three or more consecutive words in capitals, the passage sign is used: 6, 6, 6 before the first and 6, 3 after the last.')}); }
+    }
+    a = b;
+  }
   items.forEach((it,i)=>{
     const c = cells[i], nx = cells[i+1], alone = nx===undefined || nx===0;
-    if (it.unk) add(i,i+1,LL('Signo que no existe en el braille inglés: puntos ','Sign that does not exist in English braille: dots ')+dotsOf(c).join(' ')+'.');
+    if (it.unk && !skip46.has(i)) add(i,i+1,LL('Signo que no existe en el braille inglés: puntos ','Sign that does not exist in English braille: dots ')+dotsOf(c).join(' ')+'.');
     if (c===NUM && it.sig && !/^\d|^\./.test((items[i+1]||{}).t||'')) add(i,i+1,TXL('Signo de número sin cifras detrás.'));
     if (alone && /^(Cap|CAP|CAPS)$/.test(it.sig||'')) add(i,i+1,TXL('Signo de mayúscula sin letra detrás.'));
     if (alone && it.sig==='g1') add(i,i+1,LL('Signo de grado 1 sin nada detrás.','Grade 1 sign with nothing after it.'));
@@ -7964,6 +7998,7 @@ function checkDoc(){
       all.push({line:li+1, a:0, b:1, level:'sug', msg:TXL('La expresión sigue de la línea anterior: al partirla se repite el signo ')+sp.op+TXL(' al comienzo de esta línea (Código Matemático Unificado, 14.2).')});
   });
   const OPEN_NAME = {'(':TXL('paréntesis'),'[':TXL('corchete'),'{':TXL('llave'),'⟨':TXL('paréntesis angular'),'¿':TXL('interrogación'),'¡':TXL('exclamación'),'“':TXL('comillas')};
+  if (st.capPass) all.push(st.capPass);
   st.aux.forEach(o=>all.push({line:o.line, a:o.a, b:o.b, level:'error', msg:TXL('Falta cerrar el paréntesis auxiliar, puntos 35.')}));
   st.del.forEach(o=>all.push({line:o.line, a:o.a, b:o.b, level:'error', msg:TXL('Falta cerrar ')+(o.t==='Res'?TXL('el ')+EKNAME[o.ek||'res']:o.t==='¿'?TXL('la interrogación'):o.t==='¡'?TXL('la exclamación'):o.t==='“'?TXL('las comillas'):o.t==='{'?TXL('la llave'):TXL('el ')+(OPEN_NAME[o.t]||TXL('delimitador')))+'.'}));
   /* Un solo aviso por celda, primero los errores */
