@@ -7237,14 +7237,19 @@ const CH = (()=>{
     t = t.replace(/\s*(⇌|⥂|⥄|→|←)\s*/g,' $1 ').replace(/\s+\+\s+/g,' + ').replace(/\s+=\s+/g,' = ');
     const out = []; let skipped = 0, prev = null; const ch = [...t];
     const push = (...c)=>out.push(...c);
+    /* carga escrita sin marcar (Fe2+, SO42-, Na+): el signo va pegado a la fórmula y detrás no sigue otra */
+    let nEl = 0, shut = '';                          // elementos de la fórmula; último cierre, si va justo antes
+    const signEnd = j => (ch[j]==='+' || ch[j]==='-') && (ch[j+1]===undefined || ' ()[],;.·→←⇌⥂⥄↑↓'.includes(ch[j+1]));
+    const charge = (n, s) => { push(m('16')); if (n) push(NUM, ...[...n].map(x=>DC[x])); push(s==='+' ? m('235') : m('36')); };
     for (let i=0;i<ch.length;){
       const c = ch[i];
-      if (c===' '){ if (out.length && out[out.length-1]!==0) push(0); prev = null; i++; continue; }
+      if (c===' '){ if (out.length && out[out.length-1]!==0) push(0); prev = null; nEl = 0; shut = ''; i++; continue; }
       const AR = {'⇌':'2456-25-1235','⥂':'256-25-1235','⥄':'2456-25-235','→':'25-1235','←':'2456-25'};
       if (AR[c]){ push(...AR[c].split('-').map(m)); prev = null; i++; continue; }
       if (c==='↑'){ push(m('456'),m('1')); i++; continue; }
       if (c==='↓'){ push(m('456'),m('3')); i++; continue; }
       if (/[A-Z]/.test(c)){
+        nEl++; shut = '';
         push(CAP, LC[c.toLowerCase()]); i++;
         let n = 0; while (i<ch.length && /[a-z]/.test(ch[i]) && n<2 && !(ch[i]==='a' && ch[i+1]==='c' && ch[i-1]==='(')){ push(LC[ch[i]]); i++; n++; }
         prev = 'el'; continue;
@@ -7252,6 +7257,11 @@ const CH = (()=>{
       if (/[0-9]/.test(c) || SUBD[c]){
         let d = ''; const isSub = !!SUBD[c] || prev==='el';
         while (i<ch.length && (isSub ? (/[0-9]/.test(ch[i]) || SUBD[ch[i]]) : /[0-9]/.test(ch[i]))){ d += SUBD[ch[i]] || ch[i]; i++; }
+        if (isSub && signEnd(i) && !SUBD[c]){
+          /* lo último es la carga y lo anterior, el subíndice; en un ion de un solo elemento o tras un corchete, todo es carga */
+          let sub = d.slice(0,-1), q = d.slice(-1); if (d.length===1 && nEl>1 && shut!==']'){ sub = d; q = ''; } if (shut===']'){ sub = ''; q = d; }
+          push(...[...sub].map(x=>LOWC[x])); charge(q, ch[i]); i++; prev = 'el'; continue;
+        }
         if (isSub) push(...[...d].map(x=>LOWC[x])); else { push(NUM, ...[...d].map(x=>DC[x])); prev = 'num'; continue; }
         prev = 'el'; continue;
       }
@@ -7265,10 +7275,12 @@ const CH = (()=>{
       const st = t.slice(ch.slice(0,i).join('').length).match(/^\((ac|aq|g|l|s)\)/);
       if (st && prev){ const k = st[1]==='aq' ? 'ac' : st[1]; push(m('6'), ...[...k].map(x=>LC[x])); i += st[0].length; prev = null; continue; }
       if (c==='(' ){ push(m('126')); i++; prev = null; continue; }
-      if (c===')'){ push(m('345')); i++; prev = 'el'; continue; }
+      if (c===')'){ push(m('345')); i++; prev = 'el'; shut = ')'; nEl = 2; continue; }
       if (c==='['){ push(m('12356')); i++; prev = null; continue; }
-      if (c===']'){ push(m('23456')); i++; prev = 'el'; continue; }
-      if (c==='·' || c==='•' || (c==='*' && prev)){ push(m('3')); i++; prev = null; continue; }
+      if (c===']'){ push(m('23456')); i++; prev = 'el'; shut = ']'; continue; }
+      if (c==='·' || c==='•' || (c==='*' && prev)){ push(m('3')); i++; prev = null; nEl = 0; continue; }
+      if (prev==='el' && signEnd(i)){ charge('', c); i++; continue; }
+      if (c==='+' && prev && /[A-Z0-9(\[]/.test(ch[i+1]||'')){ push(0, m('235'), 0); prev = null; nEl = 0; shut = ''; i++; continue; }      // H2+O2: el más entre fórmulas va entre espacios
       if (c==='+'){ push(m('235')); i++; continue; }
       if (c==='='){ push(prev ? m('23') : m('2356')); if (prev) push(m('23')); i++; prev = null; continue; }
       if (c==='≡'){ push(m('456'), m('123')); i++; prev = null; continue; }
