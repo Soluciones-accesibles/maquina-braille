@@ -11,6 +11,10 @@ los trabajos se guardan en archivos .mbv (Archivo > Guardar) y al salir
 pregunta si se quieren guardar los cambios.
 
 
+La interfaz está en español y en inglés: la primera vez toma el idioma del
+sistema y se cambia en Ver > Idioma (View > Language).
+
+
 CÓMO INSTALARLA COMO APLICACIÓN (opcional)
 - Windows / Mac / Chromebook (Chrome o Edge): abrir la dirección y pulsar
   el botón "Instalar" de la barra de direcciones, o el menú del navegador
