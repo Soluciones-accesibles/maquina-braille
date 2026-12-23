@@ -368,6 +368,7 @@ dialog input[type="text"]:focus-visible{outline:2px solid var(--accent);outline-
           <li role="none"><button role="menuitemradio" tabindex="-1" data-cmd="gNem" data-grade="nem" aria-checked="false"><span class="chk" aria-hidden="true"></span>Matemáticas en inglés (Nemeth)<span class="sc"></span></button></li>
           <li role="none"><button role="menuitemradio" tabindex="-1" data-cmd="gNch" data-grade="nch" aria-checked="false"><span class="chk" aria-hidden="true"></span>Química en inglés (Nemeth)<span class="sc"></span></button></li>
           <li role="none"><button role="menuitemradio" tabindex="-1" data-cmd="gPt1" data-grade="pt1" aria-checked="false"><span class="chk" aria-hidden="true"></span>Portugués integral<span class="sc"></span></button></li>
+          <li role="none"><button role="menuitemradio" tabindex="-1" data-cmd="gMpt" data-grade="mpt" aria-checked="false"><span class="chk" aria-hidden="true"></span>Matemáticas en portugués (Brasil)<span class="sc"></span></button></li>
         </ul>
       </li>
       <li role="none"><button class="mb" role="menuitem" id="mbHelp" aria-haspopup="menu" aria-expanded="false" aria-controls="mHelp" aria-keyshortcuts="Alt+Y" tabindex="-1"><span>A<u>y</u>uda</span></button>
@@ -382,6 +383,7 @@ dialog input[type="text"]:focus-visible{outline:2px solid var(--accent);outline-
           <li role="none"><button role="menuitem" tabindex="-1" data-cmd="helpNem"><span class="chk"></span>Matemáticas en inglés: signos del código Nemeth</button></li>
           <li role="none"><button role="menuitem" tabindex="-1" data-cmd="helpNch"><span class="chk"></span>Química en inglés: signos con el código Nemeth</button></li>
           <li role="none"><button role="menuitem" tabindex="-1" data-cmd="helpPt"><span class="chk"></span>Braille portugués: signos</button></li>
+          <li role="none"><button role="menuitem" tabindex="-1" data-cmd="helpMpt"><span class="chk"></span>Matemáticas en portugués: signos</button></li>
           <li role="none"><button role="menuitem" tabindex="-1" data-cmd="helpKeys"><span class="chk"></span>Atajos de teclado</button></li>
           <li role="separator"></li>
           <li role="none"><button role="menuitem" tabindex="-1" data-cmd="helpAbout"><span class="chk"></span>Acerca de la Máquina Braille Virtual</button></li>
@@ -2751,6 +2753,62 @@ dialog input[type="text"]:focus-visible{outline:2px solid var(--accent);outline-
 <p class="tnote">Fuente: Grafia Braille para a Língua Portuguesa (Ministério da Educação, Brasil, 2.ª edición, 2006), con los signos nuevos de la 3.ª edición (2018). Se contrastó con la tabla portuguesa del proyecto liblouis.</p>
       </section>
       <section>
+        <h3 id="hMpt" tabindex="-1">Matemáticas en portugués: código de Brasil</h3>
+        <p>Con <b>Signografía › Matemáticas en portugués (Brasil)</b> la hoja se lee según el <b>Código Matemático Unificado para a Língua Portuguesa</b> (Brasil, 2006). Comparte la mayoría de los signos con el Código Matemático Unificado en español; aquí se explican las diferencias. Con la aplicación en portugués se elige con Control + Mayúsculas + 3; con la aplicación en otro idioma, en el menú.</p>
+        <ul>
+          <li><b>Fracciones de números:</b> el numerador va en la parte baja de la celda y el denominador en la alta, sin espacio detrás. En el código español es al revés.</li>
+          <li><b>Fracciones con letras o varios términos:</b> se usa la raya, 256, y los paréntesis auxiliares 26 y 35.</li>
+          <li><b>Funciones:</b> sen, cos, tg, cotg, sec, cossec, log, ln y lim terminan con el punto 3.</li>
+          <li><b>Pegar, F7 y Word</b> funcionan igual que en Matemáticas.</li>
+        </ul>
+        <h4>Matemáticas en portugués: signos distintos del español</h4>
+<table class="signs" aria-labelledby="tb1">
+<caption id="tb1">Matemáticas en portugués: signos distintos del español</caption>
+<thead><tr><th scope="col">Signo</th><th scope="col">Puntos</th><th scope="col"><span aria-hidden="true">Celda</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">Fracción tres cuartos (3⁄4): numerador abajo, sin espacio detrás</th><td>3456 – 25 – 145</td><td class="bc" aria-hidden="true">⠼⠒⠙</td></tr>
+<tr><th scope="row">Número mixto (4 2⁄3)</th><td>3456 – 145 – 3456 – 23 – 14</td><td class="bc" aria-hidden="true">⠼⠙⠼⠆⠉</td></tr>
+<tr><th scope="row">· por (punto)</th><td>3</td><td class="bc" aria-hidden="true">⠄</td></tr>
+<tr><th scope="row">∧ y (conjunción)</th><td>56 – 2</td><td class="bc" aria-hidden="true">⠰⠂</td></tr>
+<tr><th scope="row">∨ o (disyunción)</th><td>56 – 3</td><td class="bc" aria-hidden="true">⠰⠄</td></tr>
+<tr><th scope="row">⊻ o excluyente</th><td>56 – 356</td><td class="bc" aria-hidden="true">⠰⠴</td></tr>
+<tr><th scope="row">𝕀 irracionales</th><td>456 – 24</td><td class="bc" aria-hidden="true">⠸⠊</td></tr>
+<tr><th scope="row">∫ integral</th><td>12346 – 156</td><td class="bc" aria-hidden="true">⠯⠱</td></tr>
+<tr><th scope="row">∬ integral doble</th><td>12346 – 12346 – 156</td><td class="bc" aria-hidden="true">⠯⠯⠱</td></tr>
+<tr><th scope="row">∂ derivada parcial</th><td>456 – 145</td><td class="bc" aria-hidden="true">⠸⠙</td></tr>
+<tr><th scope="row">∇ nabla</th><td>4 – 12456</td><td class="bc" aria-hidden="true">⠈⠻</td></tr>
+<tr><th scope="row">R$ real, delante del número</th><td>46 – 1235 – 56</td><td class="bc" aria-hidden="true">⠨⠗⠰</td></tr>
+<tr><th scope="row">$ dólar, delante del número</th><td>56</td><td class="bc" aria-hidden="true">⠰</td></tr>
+<tr><th scope="row">Primero (1º)</th><td>3456 – 2 – 135</td><td class="bc" aria-hidden="true">⠼⠂⠕</td></tr>
+</tbody></table>
+        <h4>Matemáticas en portugués: signos básicos</h4>
+<table class="signs" aria-labelledby="tb2">
+<caption id="tb2">Matemáticas en portugués: signos básicos</caption>
+<thead><tr><th scope="col">Signo</th><th scope="col">Puntos</th><th scope="col"><span aria-hidden="true">Celda</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">+ más</th><td>235</td><td class="bc" aria-hidden="true">⠖</td></tr>
+<tr><th scope="row">− menos</th><td>36</td><td class="bc" aria-hidden="true">⠤</td></tr>
+<tr><th scope="row">× por</th><td>236</td><td class="bc" aria-hidden="true">⠦</td></tr>
+<tr><th scope="row">/ entre: división o raya de fracción</th><td>256</td><td class="bc" aria-hidden="true">⠲</td></tr>
+<tr><th scope="row">= igual a</th><td>2356</td><td class="bc" aria-hidden="true">⠶</td></tr>
+<tr><th scope="row">≠ distinto de</th><td>45 – 2356</td><td class="bc" aria-hidden="true">⠘⠶</td></tr>
+<tr><th scope="row">&lt; menor que</th><td>246</td><td class="bc" aria-hidden="true">⠪</td></tr>
+<tr><th scope="row">&gt; mayor que</th><td>135</td><td class="bc" aria-hidden="true">⠕</td></tr>
+<tr><th scope="row">≤ menor o igual que</th><td>246 – 2356</td><td class="bc" aria-hidden="true">⠪⠶</td></tr>
+<tr><th scope="row">≥ mayor o igual que</th><td>135 – 2356</td><td class="bc" aria-hidden="true">⠕⠶</td></tr>
+<tr><th scope="row">Potencia</th><td>16</td><td class="bc" aria-hidden="true">⠡</td></tr>
+<tr><th scope="row">Raíz cuadrada</th><td>1246 – 156</td><td class="bc" aria-hidden="true">⠫⠱</td></tr>
+<tr><th scope="row">Abre paréntesis auxiliar (sólo braille)</th><td>26</td><td class="bc" aria-hidden="true">⠢</td></tr>
+<tr><th scope="row">Cierra paréntesis auxiliar (sólo braille)</th><td>35</td><td class="bc" aria-hidden="true">⠔</td></tr>
+<tr><th scope="row">∈ pertenece a</th><td>126 – 2</td><td class="bc" aria-hidden="true">⠣⠂</td></tr>
+<tr><th scope="row">∪ unión</th><td>456 – 345</td><td class="bc" aria-hidden="true">⠸⠜</td></tr>
+<tr><th scope="row">∩ intersección</th><td>456 – 156</td><td class="bc" aria-hidden="true">⠸⠱</td></tr>
+<tr><th scope="row">⇒ implica</th><td>25 – 135</td><td class="bc" aria-hidden="true">⠒⠕</td></tr>
+<tr><th scope="row">sen (termina con el punto 3)</th><td>234 – 15 – 1345 – 3</td><td class="bc" aria-hidden="true">⠎⠑⠝⠄</td></tr>
+</tbody></table>
+<p class="tnote">Fuente: Código Matemático Unificado para a Língua Portuguesa (Ministério da Educação, Brasil, 2006), a través de materiales didácticos brasileños que lo citan y de la tabla portuguesa del proyecto liblouis.</p>
+      </section>
+      <section>
         <h3 id="hAbout" tabindex="-1">Acerca de la Máquina Braille Virtual</h3>
         <p>La Máquina Braille Virtual es una máquina de escribir braille en pantalla para aprender y practicar la escritura braille con el teclado de la computadora, con o sin lector de pantalla.</p>
         <ul>
@@ -2758,6 +2816,7 @@ dialog input[type="text"]:focus-visible{outline:2px solid var(--accent);outline-
           <li>Matemáticas en inglés: The Nemeth Braille Code for Mathematics and Science Notation, revisión de 2022 (Braille Authority of North America).</li>
           <li>Química en inglés: Chemical Notation Using the Nemeth Braille Code (Braille Authority of North America, 2023).</li>
           <li>Portugués integral: Grafia Braille para a Língua Portuguesa (Brasil, 2006 y 2018).</li>
+          <li>Matemáticas en portugués: Código Matemático Unificado para a Língua Portuguesa (Brasil, 2006).</li>
           <li>Para leer la estenografía, las palabras con más de una lectura posible se resuelven con una lista de frecuencias del español derivada del proyecto FrequencyWords (OpenSubtitles 2018, licencia CC BY-SA 4.0).</li>
           <li>Los sonidos son grabaciones de una máquina Perkins real.</li>
         </ul>
@@ -5141,7 +5200,7 @@ const EN_MSG = {"milímetros":"millimeters",
 "Signo de mayúscula sin letra detrás.":"Capital sign with no letter after it.",
 "Esta palabra no se puede leer en estenografía.":"This word cannot be read in shorthand.",
 "<div class=\"page-break\">Hoja ":"<div class=\"page-break\">Page "};
-const EN_SIGN = {"signo de mayúscula":"capital sign",
+const EN_SIGN = {"integral de":"integral of","integral doble de":"double integral of","integral triple de":"triple integral of","derivada parcial":"partial","nabla":"del","irracionales":"irrational numbers","conjunto de los números irracionales":"set of irrational numbers","signo de mayúscula":"capital sign",
 "signo de número":"number sign",
 "elevado a":"to the power of",
 "prefijo":"prefix",
@@ -5382,6 +5441,30 @@ const EN_HTML = {"Idioma de la aplicación":"Application language",
 "Fuente: The Rules of Unified English Braille, tercera edición (International Council on English Braille, 2024). Las excepciones de contracción se obtuvieron con las tablas del proyecto liblouis (LGPL 2.1 o posterior) sobre la lista de frecuencias del inglés de FrequencyWords (CC BY-SA 4.0).": "Source: The Rules of Unified English Braille, third edition (International Council on English Braille, 2024). The contraction exceptions were obtained with the tables of the liblouis project (LGPL 2.1 or later) from the English frequency list of FrequencyWords (CC BY-SA 4.0).",
 "Inglés integral (UEB)": "English, uncontracted (UEB)",
 "Inglés grado 2 (UEB)": "English, contracted (UEB grade 2)",
+"Matemáticas en portugués: código de Brasil": "Mathematics in Portuguese: the Brazilian code",
+"Con <b>Signografía › Matemáticas en portugués (Brasil)<\/b> la hoja se lee según el <b>Código Matemático Unificado para a Língua Portuguesa<\/b> (Brasil, 2006). Comparte la mayoría de los signos con el Código Matemático Unificado en español; aquí se explican las diferencias. Con la aplicación en portugués se elige con Control + Mayúsculas + 3; con la aplicación en otro idioma, en el menú.": "With <b>Braille code › Mathematics (Brazilian code)<\/b> the page is read according to the <b>Código Matemático Unificado para a Língua Portuguesa<\/b> (Brazil, 2006). It shares most of its signs with the Spanish Unified Mathematics Code; the differences are explained here. With the application in Portuguese, choose it with Control + Shift + 3; with the application in another language, from the menu.",
+"<b>Fracciones de números:<\/b> el numerador va en la parte baja de la celda y el denominador en la alta, sin espacio detrás. En el código español es al revés.": "<b>Numeric fractions:<\/b> the numerator is written in the lower part of the cell and the denominator in the upper part, with no space after it. In the Spanish code it is the other way round.",
+"<b>Fracciones con letras o varios términos:<\/b> se usa la raya, 256, y los paréntesis auxiliares 26 y 35.": "<b>Fractions with letters or several terms:<\/b> the bar, 256, and the auxiliary parentheses 26 and 35 are used.",
+"<b>Funciones:<\/b> sen, cos, tg, cotg, sec, cossec, log, ln y lim terminan con el punto 3.": "<b>Functions:<\/b> sen, cos, tg, cotg, sec, cossec, log, ln and lim end with dot 3.",
+"<b>Pegar, F7 y Word<\/b> funcionan igual que en Matemáticas.": "<b>Pasting, F7 and Word<\/b> work as they do in Mathematics.",
+"Matemáticas en portugués: signos distintos del español": "Mathematics in Portuguese: signs that differ from Spanish",
+"Fracción tres cuartos (3⁄4): numerador abajo, sin espacio detrás": "Fraction three quarters (3⁄4): lowered numerator, no space after it",
+"Número mixto (4 2⁄3)": "Mixed number (4 2⁄3)",
+"⊻ o excluyente": "⊻ exclusive or",
+"𝕀 irracionales": "𝕀 irrational numbers",
+"R$ real, delante del número": "R$ real, before the number",
+"$ dólar, delante del número": "$ dollar, before the number",
+"Primero (1º)": "First (1º)",
+"Matemáticas en portugués: signos básicos": "Mathematics in Portuguese: basic signs",
+"/ entre: división o raya de fracción": "/ divided by: division or fraction bar",
+"Potencia": "Power",
+"Raíz cuadrada": "Square root",
+"sen (termina con el punto 3)": "sen, sine (ends with dot 3)",
+"Fuente: Código Matemático Unificado para a Língua Portuguesa (Ministério da Educação, Brasil, 2006), a través de materiales didácticos brasileños que lo citan y de la tabla portuguesa del proyecto liblouis.": "Source: Código Matemático Unificado para a Língua Portuguesa (Ministério da Educação, Brazil, 2006), through Brazilian teaching materials that quote it and the Portuguese table of the liblouis project.",
+"Matemáticas en portugués: Código Matemático Unificado para a Língua Portuguesa (Brasil, 2006).": "Mathematics in Portuguese: Código Matemático Unificado para a Língua Portuguesa (Brazil, 2006).",
+"Matemáticas en portugués (Brasil)": "Mathematics (Brazilian code)",
+"Matemáticas en portugués: signos": "Mathematics, Brazilian code: signs",
+
 ". punto y apóstrofo": ". period and apostrophe",
 "“ ” comillas": "“ ” quotation marks",
 "« » comillas angulares": "« » angle quotation marks",
@@ -6286,7 +6369,37 @@ const EN_HTML = {"Idioma de la aplicación":"Application language",
 "Palabras abreviadas en un solo carácter":"Words abbreviated to a single character",
 "<b>Ver › Idioma de la aplicación<\/b> abre un submenú con los idiomas disponibles y cambia los menús, los mensajes y esta ayuda entre español, inglés y portugués, sin perder lo escrito. La primera vez se toma el idioma del sistema; después se recuerda el elegido. En inglés y en portugués cambian algunos atajos: Guardar es Control + S; Buscar, Control + F, e Ir a la hoja, Control + G. El idioma del braille se elige aparte, en el menú Signografía.":"<b>View › Application language<\/b> opens a submenu with the available languages and switches the menus, the messages and this help between Spanish, English and Portuguese, without losing what you have written. The first time, the system language is used; after that, your choice is remembered. Some shortcuts are different in Spanish: Save is Control + G; Find, Control + B, and Go to page, Control + I. The language of the braille is chosen separately, in the Braille code menu."};
 /* Portugués de Brasil: una sola tabla para mensajes, signos y textos de la página (clave: el texto en español, sin espacios a los lados) */
-const PT_TXT = {". punto y apóstrofo":". ponto e apóstrofo",
+const PT_TXT = {"Matemáticas en portugués: código de Brasil":"Matemática: código do Brasil (CMU)",
+"Con <b>Signografía › Matemáticas en portugués (Brasil)<\/b> la hoja se lee según el <b>Código Matemático Unificado para a Língua Portuguesa<\/b> (Brasil, 2006). Comparte la mayoría de los signos con el Código Matemático Unificado en español; aquí se explican las diferencias. Con la aplicación en portugués se elige con Control + Mayúsculas + 3; con la aplicación en otro idioma, en el menú.":"Com <b>Código braille › Matemática (CMU, Brasil)<\/b> a folha é lida segundo o <b>Código Matemático Unificado para a Língua Portuguesa<\/b> (Brasil, 2006). Ele compartilha a maioria dos sinais com o Código Matemático Unificado em espanhol; aqui são explicadas as diferenças. Com o aplicativo em português é escolhido com Control + Shift + 3; com o aplicativo em outro idioma, no menu.",
+"<b>Fracciones de números:<\/b> el numerador va en la parte baja de la celda y el denominador en la alta, sin espacio detrás. En el código español es al revés.":"<b>Frações de números:<\/b> o numerador vai na parte baixa da cela e o denominador na alta, sem espaço depois. No código espanhol é o contrário.",
+"<b>Fracciones con letras o varios términos:<\/b> se usa la raya, 256, y los paréntesis auxiliares 26 y 35.":"<b>Frações com letras ou vários termos:<\/b> usa-se o traço, 256, e os parênteses auxiliares 26 e 35.",
+"<b>Funciones:<\/b> sen, cos, tg, cotg, sec, cossec, log, ln y lim terminan con el punto 3.":"<b>Funções:<\/b> sen, cos, tg, cotg, sec, cossec, log, ln e lim terminam com o ponto 3.",
+"<b>Pegar, F7 y Word<\/b> funcionan igual que en Matemáticas.":"<b>Colar, F7 e Word<\/b> funcionam como no código espanhol.",
+"Matemáticas en portugués: signos distintos del español":"Matemática (Brasil): sinais diferentes do espanhol",
+"Fracción tres cuartos (3⁄4): numerador abajo, sin espacio detrás":"Fração três quartos (3⁄4): numerador embaixo, sem espaço depois",
+"Número mixto (4 2⁄3)":"Número misto (4 2⁄3)",
+"⊻ o excluyente":"⊻ ou exclusivo",
+"𝕀 irracionales":"𝕀 irracionais",
+"R$ real, delante del número":"R$ real, antes do número",
+"$ dólar, delante del número":"$ dólar, antes do número",
+"Primero (1º)":"Primeiro (1º)",
+"Matemáticas en portugués: signos básicos":"Matemática (Brasil): sinais básicos",
+"/ entre: división o raya de fracción":"/ por: divisão ou traço de fração",
+"Potencia":"Potência",
+"Raíz cuadrada":"Raiz quadrada",
+"sen (termina con el punto 3)":"sen (termina com o ponto 3)",
+"Fuente: Código Matemático Unificado para a Língua Portuguesa (Ministério da Educação, Brasil, 2006), a través de materiales didácticos brasileños que lo citan y de la tabla portuguesa del proyecto liblouis.":"Fonte: Código Matemático Unificado para a Língua Portuguesa (Ministério da Educação, Brasil, 2006), por meio de materiais didáticos brasileiros que o citam e da tabela portuguesa do projeto liblouis.",
+"Matemáticas en portugués: Código Matemático Unificado para a Língua Portuguesa (Brasil, 2006).":"Matemática em português: Código Matemático Unificado para a Língua Portuguesa (Brasil, 2006).",
+"Matemáticas en portugués (Brasil)":"Matemática (CMU, Brasil)",
+"Matemáticas en portugués: signos":"Matemática (CMU, Brasil): sinais",
+"matemáticas en portugués":"matemática (Brasil)",
+"irracionales":"irracionais",
+"integral de":"integral de",
+"integral doble de":"integral dupla de",
+"integral triple de":"integral tripla de",
+"milésimo":"milésimo",
+"milésimos":"milésimos",
+". punto y apóstrofo":". ponto e apóstrofo",
 "“ ” comillas":"“ ” aspas",
 "« » comillas angulares":"« » aspas angulares",
 "‘ ’ comillas simples":"‘ ’ aspas simples",
@@ -6583,7 +6696,7 @@ const PT_TXT = {". punto y apóstrofo":". ponto e apóstrofo",
 "sin apertura.":"sem abertura.",
 "braille integral":"braille integral espanhol",
 "estenografía":"estenografia espanhola",
-"matemáticas":"matemática",
+"matemáticas":"matemática espanhola",
 "química":"química",
 "Lectura detenida":"Leitura interrompida",
 "y comercial":"e comercial",
@@ -7282,14 +7395,14 @@ const PT_TXT = {". punto y apóstrofo":". ponto e apóstrofo",
 "<span><u>S<\/u>ignografía<\/span>":"<span><u>C<\/u>ódigo braille<\/span>",
 "Braille integral":"Braille integral espanhol",
 "Estenografía (B 16-1)":"Estenografia espanhola (B 16-1)",
-"Matemáticas (Código Matemático Unificado)":"Matemática (Código Matemático Unificado)",
+"Matemáticas (Código Matemático Unificado)":"Matemática espanhola (Código Matemático Unificado, 2023)",
 "Química lineal (B 6-1)":"Química linear (B 6-1)",
 "<span>A<u>y<\/u>uda<\/span>":"<span>A<u>j<\/u>uda<\/span>",
 "Instrucciones de uso":"Instruções de uso",
 "Uso con lectores de pantalla":"Uso com leitores de tela",
 "Tabla de signos de braille integral":"Tabela de sinais do braille integral espanhol",
 "Estenografía: signos y listado de palabras":"Estenografia espanhola: sinais e lista de palavras",
-"Matemáticas: signos del Código Matemático Unificado":"Matemática: sinais do Código Matemático Unificado",
+"Matemáticas: signos del Código Matemático Unificado":"Matemática espanhola: sinais do Código Matemático Unificado",
 "Química lineal: signos del B 6-1":"Química linear: sinais do B 6-1",
 "Atajos de teclado":"Atalhos de teclado",
 "Acerca de la Máquina Braille Virtual":"Sobre a Máquina Braille Virtual",
@@ -7739,7 +7852,7 @@ const PT_TXT = {". punto y apóstrofo":". ponto e apóstrofo",
 "Dividido entre (÷), según el documento B 2 de la ONCE y el Código Matemático Unificado (5.1)":"Dividido por (÷), segundo o documento B 2 da ONCE e o Código Matemático Unificado (5.1)",
 "Más, menos y multiplicado por se leen como operación sólo entre números; en otro lugar son exclamación, guion y comillas.":"Mais, menos e multiplicado por são lidos como operação só entre números; em outro lugar são exclamação, hífen e aspas.",
 "El signo del sol peruano no es oficial, pero lo usan muchas imprentas braille del Perú.":"O sinal do sol peruano não é oficial, mas é usado por muitas imprensas braille do Peru.",
-"Con <b>Signografía › Matemáticas<\/b> (Control + Mayúsculas + 3) la hoja se lee según el <b>Código Matemático Unificado para Iberoamérica<\/b> (Consejo Iberoamericano del Braille, 2023). Cubre aritmética y álgebra (números, fracciones, operaciones, potencias, raíces, índices, relaciones y delimitadores), teoría de conjuntos, lógica, geometría, funciones, números romanos y monedas.":"Com <b>Código braille › Matemática<\/b> (Control + Shift + 3) a folha é lida segundo o <b>Código Matemático Unificado para Ibero-América<\/b> (Consejo Iberoamericano del Braille, 2023). Abrange aritmética e álgebra (números, frações, operações, potências, raízes, índices, relações e delimitadores), teoria dos conjuntos, lógica, geometria, funções, números romanos e moedas.",
+"Con <b>Signografía › Matemáticas<\/b> (Control + Mayúsculas + 3) la hoja se lee según el <b>Código Matemático Unificado para Iberoamérica<\/b> (Consejo Iberoamericano del Braille, 2023). Cubre aritmética y álgebra (números, fracciones, operaciones, potencias, raíces, índices, relaciones y delimitadores), teoría de conjuntos, lógica, geometría, funciones, números romanos y monedas.":"Com <b>Código braille › Matemática espanhola<\/b> a folha é lida segundo o <b>Código Matemático Unificado para Ibero-América<\/b> (Consejo Iberoamericano del Braille, 2023). Abrange aritmética e álgebra (números, frações, operações, potências, raízes, índices, relações e delimitadores), teoria dos conjuntos, lógica, geometria, funções, números romanos e moedas.",
 "El signo de número vale para todo el número. Las cifras van en la parte de arriba de la celda; en una fracción, el denominador va abajo (5.ª serie) y <b>después se deja un espacio<\/b>: tres cuartos es 3456 – 14 – 256 y espacio.":"O sinal de número vale para todo o número. Os algarismos vão na parte de cima da cela; em uma fração, o denominador vai embaixo (5.ª série) e <b>depois se deixa um espaço<\/b>: três quartos é 3456 – 14 – 256 e espaço.",
 "Las letras minúsculas se escriben sin prefijo. Después de un número, las letras de la a a la j llevan el prefijo de minúscula (punto 5): 3a es 3456 – 14 – 5 – 1.":"As letras minúsculas são escritas sem prefixo. Depois de um número, as letras de a a j levam o prefixo de minúscula (ponto 5): 3a é 3456 – 14 – 5 – 1.",
 "El exponente va detrás de la base con el signo de potencia (16). Si el exponente, el radicando o un término de una fracción tiene varios elementos, se encierra entre <b>paréntesis auxiliares<\/b> (26 … 35): x elevado a a+b es x – 16 – 26 – a – 235 – b – 35.":"O expoente vai depois da base com o sinal de potência (16). Se o expoente, o radicando ou um termo de uma fração tem vários elementos, fica entre <b>parênteses auxiliares<\/b> (26 … 35): x elevado a a+b é x – 16 – 26 – a – 235 – b – 35.",
@@ -8572,7 +8685,7 @@ function resolvePowers(cells, out){
 /* Para la voz: 2² → «2 al cuadrado», 2³ → «2 al cubo», xⁿ → «x elevado a n» */
 const UNIT_NAMES = {get mm(){return TXL('milímetros')},get cm(){return TXL('centímetros')},get dm(){return TXL('decímetros')},get m(){return TXL('metros')},get dam(){return TXL('decámetros')},get hm(){return TXL('hectómetros')},get km(){return TXL('kilómetros')},get um(){return TXL('micrómetros')},get nm(){return TXL('nanómetros')},get ft(){return TXL('pies')},get in(){return TXL('pulgadas')},get mi(){return TXL('millas')},get yd(){return TXL('yardas')}};
 function speakable(text, skipMath){
-  if (!skipMath && grade==='math') text = MX.speak(text);
+  if (!skipMath && isMath(grade)) text = MX.speak(text);
   text = text.replace(/_/g,TXL(' guion bajo ')).replace(/—/g,TXL(' raya '));
   /* Signos de apertura y cierre con nombre propio: así ningún lector confunde ¡ con ! ni ¿ con ? */
   text = text.replace(/¡/g,TXL(' abre exclamación ')).replace(/!/g,TXL(' cierra exclamación ')).replace(/¿/g,TXL(' abre interrogación ')).replace(/\?/g,TXL(' cierra interrogación ')).replace(/ {2,}/g,' ');
@@ -8990,6 +9103,12 @@ const MX = (()=>{
     ['16','pow','','potencia'], ['34','sub','','subíndice'], ['1246','rootA','','raíz'], ['156','rootB','','fin de índice'],
     ['456','op','|','barra vertical'], ['2','punct',',','coma'], ['3','punct','.','punto'], ['23','punct',';','punto y coma'], ['25','punct',':','dos puntos']
   ].map(([p,k,t,say,aux])=>({cells:dk(p), k, t, say, aux:!!aux})).sort((a,b)=>b.cells.length-a.cells.length);
+  /* Código Matemático Unificado para a Língua Portuguesa (Brasil, 2006): mismos signos salvo estos. BR se activa solo mientras se lee un bloque en ese código */
+  let BR = false;
+  const BR_ADD = [['56-2','op','∧','y'],['56-3','op','∨','o'],['56-356','op','⊻','o excluyente'],['12346-12346-12346-156','let','∭','integral triple de'],['12346-12346-156','let','∬','integral doble de'],['12346-156','let','∫','integral de'],['456-145','let','∂','derivada parcial'],['4-12456','let','∇','nabla']];
+  const BR_OFF = new Set(['∧','∨','⊻','·','□','producto vectorial','operado con','por '].concat(['¢']));
+  const SEQ_BR = BR_ADD.map(([p,k,t,say])=>({cells:dk(p), k, t, say, aux:false})).concat(SEQ.filter(x=>!BR_OFF.has(x.t) && x.t!=='⊙')).sort((a,b)=>b.cells.length-a.cells.length);
+  const BR_FUNCS = {cossec:'cosecante de',arccossec:'arco cosecante de',mdc:'máximo común divisor de',mmc:'mínimo común múltiplo de',det:'determinante de'};
   const BOX_SEQ = SEQ.find(x=>x.t==='□');
   const GEO_SET = new Set(SEQ.filter(x=>GEO.some(g=>g[2]===x.t && g[3]===x.say)));
   const EOL_OPS = new Set([m('2356'), m('235'), m('236'), m('256')]);
@@ -9007,13 +9126,19 @@ const MX = (()=>{
     const tk = {k:'num', a:i, digits:'', frac:false, dec:false};
     out[i] = {t:'', sig:'Núm', say:'signo de número'};
     let j = i+1, period = false;
+    if (BR && cells[j] in LOW && !(cells[j] in DIG)){                   // fracción: numerador abajo y denominador arriba, sin espacio detrás
+      let k = j, n = '', d = ''; while (cells[k] in LOW && !(cells[k] in DIG)){ n += LOW[cells[k]]; k++; }
+      let e = k; while (cells[e] in DIG){ d += DIG[cells[e]]; e++; }
+      if (d){ for (let q=j;q<k;q++) out[q] = {t:LOW[cells[q]], say:LOW[cells[q]]+' abajo'}; for (let q=k;q<e;q++) out[q] = {t:(q===k?'⁄':'')+DIG[cells[q]], say: q===cells.length-1 ? fracWords(n, d.slice(0,q-k+1)) : DIG[cells[q]]}; tk.digits = n; tk.frac = true; tk.b = e; return tk; }
+      if (k===cells.length){ for (let q=j;q<k;q++) out[q] = {t:LOW[cells[q]], say:LOW[cells[q]]+' abajo'}; tk.digits = n; tk.b = k; return tk; }          // aún sin denominador
+    }
     while (j < cells.length){
       const c = cells[j];
       if (c in DIG){ const d = DIG[c]; out[j] = {t: period ? d+'̅' : d, say:d}; tk.digits += d; j++; continue; }
-      if (c===m('56') && cells[j+1]!==m('23') && cells[j+1]!==m('36')){ out[j] = {t:'□', say:'casilla para completar'}; tk.digits += '□'; j++; continue; }
+      if (!BR && c===m('56') && cells[j+1]!==m('23') && cells[j+1]!==m('36')){ out[j] = {t:'□', say:'casilla para completar'}; tk.digits += '□'; j++; continue; }
       if (!tk.digits) break;
       if (c===m('3') && cells[j+1]===m('3') && cells[j+2]===m('3')){ out[j]={t:'…',say:'puntos suspensivos'}; out[j+1]={t:''}; out[j+2]={t:''}; j+=3; continue; }
-      if (c===m('3') && cells[j+1] in DIG && !tk.dec){ out[j] = {t:' ', say:'punto de miles'}; j++; continue; }
+      if (c===m('3') && cells[j+1] in DIG && !tk.dec){ out[j] = {t:BR ? '.' : ' ', say:'punto de miles'}; j++; continue; }
       if (c===m('2') && cells[j+1]===m('2') && cells[j+2] in DIG && !tk.dec){ tk.dec = period = true; out[j]={t:',',say:'coma decimal'}; out[j+1]={t:'',sig:'Per',say:'periodo'}; j+=2; continue; }
       if (c===m('2') && cells[j+1] in DIG){
         if (!tk.dec){ tk.dec = true; out[j] = {t:',', say:'coma decimal'}; }
@@ -9022,7 +9147,7 @@ const MX = (()=>{
       }
       if (c===m('2') && (j+1===cells.length || cells[j+1]===0)) break;   // «4, x»: coma de puntuación, no el denominador 1
       if (c===m('356')) break;   // ningún denominador empieza por 0: 356 tras un número es «grados» (90°, CMU 11.5)
-      if (c in LOW){
+      if (c in LOW && !BR){
         /* Dentro de paréntesis auxiliares, 35 los cierra (no es la cifra 9 abajo): z sub (n−1), (x+1⁄2)/c */
         let k = j; while (k < cells.length && cells[k] in LOW && !(auxDepth>0 && cells[k]===m('35'))) k++;
         /* Un signo (=, +, ×, /) al final de la línea tras un número es operación y no denominador si la línea siguiente
@@ -9096,7 +9221,15 @@ const MX = (()=>{
         T.push({k:'rel', a:i, b:i+2, t:'⊥'}); i+=2; continue;
       }
       /* Moneda: 456 + p, s, e, r junto a un número (peso, dólar, euro, real); si no, son ℙ, ⊤, ℝ */
-      if (c===m('456') && cells[i+1] in LAT && 'pser'.includes(LAT[cells[i+1]]) && (LAT[cells[i+1]]==='e' || cells[i+2]===NUM || (pv0 && pv0.k==='num' && pv0.b===i) || (pv0 && pv0.k==='sp' && T[T.length-2] && T[T.length-2].k==='num'))){
+      if (BR){
+        const pvb = pv0 && pv0.b===i ? pv0 : null, set = (n,t,say,k,ch)=>{ out[i] = {t, say, spk:' '+say+' '}; for (let q=1;q<n;q++) out[i+q] = {t:'', say, spk:''}; T.push({k, a:i, b:i+n, t, ch:ch||t}); i += n; };
+        if (c===CAP && cells[i+1]===m('1235') && cells[i+2]===m('56')){ set(3,'R$',LANG==='es'?'reales':'reais','let'); out[i-3].spk = ' R$ '; continue; }
+        if (c===m('56') && cells[i+1]===NUM){ set(1,'$','dólares','let'); out[i-1].spk = ' $ '; continue; }
+        if (c===m('4') && cells[i+1]===m('15') && cells[i+2]===NUM){ set(2,'€','euros','let'); out[i-2].spk = ' € '; continue; }
+        if (c===m('456') && cells[i+1]===m('24') && !(cells[i+2] in LAT)){ set(2,'𝕀','conjunto de los números irracionales','let'); continue; }
+        if (c===m('3') && pvb && /^(num|let|close|post)$/.test(pvb.k) && cells[i+1]!==undefined && cells[i+1]!==0 && cells[i+1]!==m('3')){ out[i] = {t:'·', say:'por'}; T.push({k:'op', a:i, b:i+1, t:'·'}); i++; continue; }
+      }
+      if (!BR && c===m('456') && cells[i+1] in LAT && 'pser'.includes(LAT[cells[i+1]]) && (LAT[cells[i+1]]==='e' || cells[i+2]===NUM || (pv0 && pv0.k==='num' && pv0.b===i) || (pv0 && pv0.k==='sp' && T[T.length-2] && T[T.length-2].k==='num'))){
         const CUR = {p:['$','pesos'], s:['US$','dólares'], e:['€','euros'], r:['R$','reales']}[LAT[cells[i+1]]];
         out[i] = {t:CUR[0], say:CUR[1], spk:CUR[1]}; out[i+1] = {t:'', say:CUR[1], spk:''};
         T.push({k:'let', a:i, b:i+2, ch:CUR[0]}); i+=2; continue;
@@ -9121,9 +9254,10 @@ const MX = (()=>{
       /* Abreviaturas de funciones: sen. cos. log. … (con base: log.b156x) */
       if (c in LAT && !(pv0 && pv0.k==='let' && pv0.b===i && !pv0.word)){
         let j = i, w = ''; while (j<cells.length && cells[j] in LAT){ w += LAT[cells[j]]; j++; }
-        if (FUNCS[w] && cells[j]===m('3') && !(cells[j+1]===m('3'))){
+        const FN = BR && BR_FUNCS[w] || FUNCS[w];
+        if (FN && cells[j]===m('3') && !(cells[j+1]===m('3'))){
           const ink = FUNC_INK[w] || w;
-          out[i] = {t:ink, say:FUNCS[w], spk:' '+FUNCS[w]+' '}; for (let q=i+1;q<j;q++) out[q] = {t:'', say:FUNCS[w], spk:''};
+          out[i] = {t:ink, say:FN, spk:' '+FN+' '}; for (let q=i+1;q<j;q++) out[q] = {t:'', say:FN, spk:''};
           out[j] = {t: w==='rad' ? '' : (FUNC_INK[w] ? '' : ' '), say:'fin de abreviatura', spk:''};
           let e = j+1;
           if (w==='log'){                                         // base entre el punto 3 y 156
@@ -9148,7 +9282,7 @@ const MX = (()=>{
         }
       }
       if (c===NUM && ordinalAt(cells, i)){                     // ordinal (5.ª serie + a, o, r): 1.º, 2.ª, 3.er
-        const n = ordinalAt(cells, i), it = Translators.integral(cells.slice(i, i+n), false);
+        const n = ordinalAt(cells, i), it = BR ? PTB.decode(cells.slice(i, i+n)) : Translators.integral(cells.slice(i, i+n), false);
         for (let k=0;k<n;k++) out[i+k] = it[k];
         T.push({k:'let', a:i, b:i+n, ch:it.map(x=>x.t).join('')}); i += n; continue;
       }
@@ -9173,7 +9307,7 @@ const MX = (()=>{
       }
       /* Letras con prefijo: 5 minúscula latina, 46 mayúscula, 4 griega, 45 griega mayúscula; 456 conjuntos numéricos */
       let seq = null;
-      for (const s of SEQ) if (at(cells, i, s.cells)){ seq = s; break; }
+      for (const s of (BR ? SEQ_BR : SEQ)) if (at(cells, i, s.cells)){ seq = s; break; }
       const n1 = cells[i+1];
       if (c===m('456') && n1 in LAT && SETS[LAT[n1]] && (!seq || seq.cells.length<2)){
         out[i] = {t:'', sig:'Conj', say:'prefijo de conjunto'}; out[i+1] = {t:SETS[LAT[n1]][0], say:SET_NAME[SETS[LAT[n1]][0]]};
@@ -9401,7 +9535,7 @@ const MX = (()=>{
   function fracWords(n, d){
     const N = +n, D = +d;
     if (isEN()){ const E = {2:'half',3:'third',4:'quarter',5:'fifth',6:'sixth',7:'seventh',8:'eighth',9:'ninth',10:'tenth',100:'hundredth',1000:'thousandth'}[D]; return E ? n+' '+(N===1 ? E : D===2 ? 'halves' : E+'s') : n+' over '+d; }
-    if (DEN[D]) return (N===1 ? 'un ' : n+' ') + DEN[D][N===1?0:1];
+    if (DEN[D]) return (N===1 ? (isPT() ? 'um ' : 'un ') : n+' ') + trES(DEN[D][N===1?0:1]);
     return n+TXL(' sobre ')+d;
   }
   const unsup = s => [...s].map(ch=>SUP_R[ch]||ch).join('');
@@ -9422,6 +9556,7 @@ const MX = (()=>{
   const SETLOG_RE = new RegExp('['+Object.keys(SETLOG_NAME).join('').replace(/[\]\\^-]/g,'\\$&')+']','gu');
   function speak(text){
     let s = ' '+text+' ';
+    s = s.replace(/US\$\s*(\d[\d.,]*)/g, (a,n)=>' '+n+' '+SGL('dólares')+' ').replace(/R\$\s*(\d[\d.,]*)/g, (a,n)=>' '+n+' '+(LANG==='es'?'reales':'reais')+' ');
     s = s.replace(/(∀[^:]*):/g,TXL('$1, se cumple que ')).replace(/([∃∄][^:]*):/g,TXL('$1 tal que '));
     s = s.replace(/∃!/g,TXL(' existe un único ')).replace(/#(?=\S)/g,TXL(' cardinal de '));
     s = s.replace(/\{([^{}|]*)\|([^{}]*)\}/g,TXL(' abre llave $1 tal que $2 cierra llave '));
@@ -9442,6 +9577,7 @@ const MX = (()=>{
     s = s.replace(/(\S)\/(\S)/g,TXL('$1 entre $2')).replace(/(\S):(\S)/g,TXL('$1 dividido entre $2'));
     s = s.replace(/\(/g,TXL(' abre paréntesis ')).replace(/\)/g,TXL(' cierra paréntesis '));
     s = s.replace(/[αβγδεζηθικλμνξοπρστυφχψωΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ]/g, g=>' '+(isEN() ? greekEN(g) : trES(GRK_NAME[g]))+' ');
+    s = s.replace(/𝕀/gu, ' '+SGL('conjunto de los números irracionales')+' ').replace(/[∫∬∭∂∇]/g, x=>' '+SGL({'∫':'integral de','∬':'integral doble de','∭':'integral triple de','∂':'derivada parcial','∇':'nabla'}[x])+' ');
     s = s.replace(/[ℕℤℚℝℂℍ𝕆ℙ]/g, x=>' '+SGL(SET_NAME[x])+' ');
     s = s.replace(/(\S)\/(\S)/g,TXL('$1 entre $2')).replace(/\s\/\s/g,TXL(' entre ')).replace(/(\S):(\S)/g,TXL('$1 dividido entre $2')).replace(/!/g,' factorial ');
     s = s.replace(/＿＿/g,TXL(' espacio para completar ')).replace(/□/g,TXL(' casilla para completar '));
@@ -9500,7 +9636,8 @@ const MX = (()=>{
     }
     return P;
   }
-  return {translate, speak, check, SEQ, GRK};
+  const inBR = (on, fn) => { const o = BR; BR = on; try{ return fn(); } finally { BR = o; } };
+  return {translate, speak, check, SEQ, GRK, inBR, SEQ_BR, FUNCS, BR_FUNCS};
 })();
 Translators.math = MX.translate;
 /* Expresión partida (CMU 14.2): si la línea termina en un signo de operación que se repite al comienzo de la
@@ -9518,7 +9655,8 @@ Translators.math = MX.translate;
       }
     }
     return mathCore(cells);
-  }; }
+  };
+  Translators.mpt = cells => MX.inBR(true, () => Translators.math(cells)); }          // matemáticas en portugués (Brasil)
 window.__perkinsMath = MX;
 /* ---------- Química lineal (Documento técnico B 6-1 de la Comisión Braille Española, 2014) ----------
    CH.translate(celdas) → [{t: tinta, say, spk: lo que se lee}], como los demás traductores.
@@ -9791,9 +9929,10 @@ let grade = 'integral';      // Signografía activa; 'steno' (estenografía) y '
 UEB.setLang(isEN, trES); UEB.setData(UEB_DATA); NEMETH.setLang(isEN, trES); PTB.setLang(isEN, trES);
 const isEng = g => g==='en1' || g==='en2';
 const isNem = g => g==='nem' || g==='nch';
+function isMath(g){ return g==='math' || g==='mpt'; }
 const ownWords = g => isEng(g) || isNem(g) || g==='pt1';          // signografías cuya lectura ya viene en palabras
 const LL = (es, en) => isEN() ? en : trES(es);
-const GRADES = {get en1(){return LL('inglés integral','uncontracted English')}, get en2(){return LL('inglés grado 2','contracted English')}, get pt1(){return LL('portugués integral','uncontracted Portuguese')}, get nch(){return LL('química en inglés (Nemeth)','chemistry, Nemeth Code')}, get nem(){return LL('matemáticas en inglés (Nemeth)','mathematics, Nemeth Code')}, get integral(){return TXL('braille integral')}, get steno(){return TXL('estenografía')}, get math(){return TXL('matemáticas')}, get chem(){return TXL('química')}};
+const GRADES = {get en1(){return LL('inglés integral','uncontracted English')}, get en2(){return LL('inglés grado 2','contracted English')}, get mpt(){return LL('matemáticas en portugués','mathematics, Brazilian code')}, get pt1(){return LL('portugués integral','uncontracted Portuguese')}, get nch(){return LL('química en inglés (Nemeth)','chemistry, Nemeth Code')}, get nem(){return LL('matemáticas en inglés (Nemeth)','mathematics, Nemeth Code')}, get integral(){return TXL('braille integral')}, get steno(){return TXL('estenografía')}, get math(){return TXL('matemáticas')}, get chem(){return TXL('química')}};
 /* ---------- Signografía por bloques ----------
    Un bloque es un grupo de líneas seguidas sin línea en blanco entre ellas. Cada bloque conserva su signografía
    (braille integral, matemáticas y, más adelante, estenografía); entre bloques de distinta signografía hay siempre
@@ -9813,7 +9952,7 @@ const translate = cells => Translators[gradeOfCells(cells)](cells);
 function caretGrade(){ try{ return blockGrade(readPos ? readPos.line : doc.lines.length-1); }catch(e){ return grade; } }
 function syncCaretGrade(){ const g = caretGrade(); if (g!==grade){ grade = g; if (typeof syncGradeUI==='function') syncGradeUI(); } }
 /* Lectura con la signografía de cada línea: en matemáticas, lenguaje matemático */
-function speakFor(text, g){ if (ownWords(g)) return text; return spellable(speakable(g==='math' ? MX.speak(text) : text, true), g); }
+function speakFor(text, g){ if (ownWords(g)) return text; return spellable(speakable(isMath(g) ? MX.speak(text) : text, true), g); }
 /* ---------- El abecedario y las letras sueltas se deletrean (como en la Regleta Virtual) ----------
    La voz no sabe leer «abcdefg»: cuando lo escrito es una serie del abecedario (abc, lmnñ…), un grupo sin vocales (bcd, xyz)
    o una línea de letras sueltas (a b c d…), se dice el nombre de cada letra: «a, bé, cé, dé…». No se aplica en Matemáticas ni en Química. */
@@ -9835,7 +9974,7 @@ let voiceName = '', voiceNames = {es:'', en:'', pt:''}, voiceRate = 1.1, esVoice
 function pickVoice(){ esVoice = null; try{ if (voiceName) esVoice = speechSynthesis.getVoices().find(v=>v.name===voiceName) || null; }catch(e){} }
 if ('speechSynthesis' in window){ try{ speechSynthesis.addEventListener('voiceschanged', pickVoice); }catch(e){} }
 let sayLang = '';                                 // idioma de lo escrito mientras se lee ('' = el de los mensajes)
-const langOf = g => isEng(g) ? 'en' : g==='pt1' ? 'pt' : isNem(g) || g==='math' || g==='chem' ? LANG : 'es';          // el Nemeth se lee con palabras del idioma de la aplicación
+const langOf = g => isEng(g) ? 'en' : g==='pt1' ? 'pt' : isNem(g) || isMath(g) || g==='chem' ? LANG : 'es';          // el Nemeth se lee con palabras del idioma de la aplicación
 function sayIn(g, fn){ sayLang = langOf(g); try{ fn(); } finally { sayLang = ''; } }
 /* «Línea 3: …» se dice con la voz de los mensajes y el resto con la del idioma del texto */
 function langParts(text, lang){ if (!lang || lang===LANG) return [[text, LANG]]; const k = String(text).match(/^((?:Línea|Line|Linha) \d+[.:] )([\s\S]+)$/); return k ? [[k[1], LANG], [k[2], lang]] : [[text, lang]]; }
@@ -9855,7 +9994,7 @@ function isAbcRun(w){ const l = [...w.toLowerCase()]; if (l.length<3) return fal
   return ok===l.length-1 || (l.length>=5 && ok/(l.length-1)>=2/3); }
 const noVowel = w => w.length>=2 && !(isEN() ? /[aeiouyáéíóúü]/i : /[aeiouáéíóúü]/i).test(w) && !NOSPELL.has(w.toLowerCase());
 function spellable(text, g, plainNames){
-  if (!text || g==='math' || g==='chem' || isNem(g)) return text;
+  if (!text || isMath(g) || g==='chem' || isNem(g)) return text;
   const words = text.match(/[a-záéíóúüñ]+/gi) || [];
   /* \u0001 marca el punto que se añade tras un deletreo: se quita si ya sigue un signo o si es el final */
   const tidy = t => t.replace(/\u0001(\s*)$/,'$1').replace(/\u0001(\s*[,.;:?!])/g,'$1').replace(/\u0001/g,'.');
@@ -10179,7 +10318,7 @@ function newLine(){
   let pageMsg = '';
   if (inPage===LINES_PER_PAGE){ pageEndSound(crEnd + .1); flashMsg(TXL('Última línea de la hoja')); pageMsg = TXL(' Última línea de la hoja ')+page+'.'; }
   else if (inPage===1 && n>1){ flashMsg(TXL('Hoja ')+page); pageMsg = TXL(' Hoja nueva: hoja ')+page+'.'; }
-  const cutMsg = (n>=2 && cur().length===0 && doc.lines[n-2].length>1 && doc.lines[n-2][doc.lines[n-2].length-1]===C36 && doc.lines[n-2][doc.lines[n-2].length-2]!==0 && blockGrade(n-2)!=='math' && !isNem(blockGrade(n-2))) ? TXL(' Palabra partida, sigue en esta línea.') : '';
+  const cutMsg = (n>=2 && cur().length===0 && doc.lines[n-2].length>1 && doc.lines[n-2][doc.lines[n-2].length-1]===C36 && doc.lines[n-2][doc.lines[n-2].length-2]!==0 && !isMath(blockGrade(n-2)) && !isNem(blockGrade(n-2))) ? TXL(' Palabra partida, sigue en esta línea.') : '';
   sayRaw(speakable((w ? w+'. ' : '')+TXL('Línea ')+n)+'.'+cutMsg+pageMsg+lineWarning(n-2));
 }
 function backspace(){
@@ -10260,7 +10399,7 @@ document.addEventListener('pointerdown', ()=>{ altArmed=false; }, true);
 const ACCEL_LANG = {es:{KeyA:'mbFile', KeyE:'mbEdit', KeyV:'mbView', KeyO:'mbFormat', KeyS:'mbSign', KeyY:'mbHelp'}, en:{KeyF:'mbFile', KeyE:'mbEdit', KeyV:'mbView', KeyO:'mbFormat', KeyC:'mbSign', KeyH:'mbHelp'}, pt:{KeyA:'mbFile', KeyE:'mbEdit', KeyV:'mbView', KeyO:'mbFormat', KeyC:'mbSign', KeyJ:'mbHelp'}};
 /* Guardar, Buscar e Ir a: los de Word en cada idioma (Control + G, B, I en español; S, F, G en inglés) */
 const CTRL_LANG = {es:{save:'KeyG', find:'KeyB', go:'KeyI'}, en:{save:'KeyS', find:'KeyF', go:'KeyG'}, pt:{save:'KeyS', find:'KeyF', go:'KeyG'}};
-const GRADE_ORDER = {es:['integral','steno','math','chem'], en:['en1','en2','nem','nch'], pt:['pt1','','math','chem']}          /* pt: el 2 queda libre para el grado 2 portugués */;
+const GRADE_ORDER = {es:['integral','steno','math','chem'], en:['en1','en2','nem','nch'], pt:['pt1','','mpt','chem']}          /* pt: el 2 queda libre para el grado 2 portugués */;
 /* Control + Mayúsculas + 1, 2, 3…: siempre las signografías del idioma de la aplicación (1, integral; 2, contraído; 3, matemáticas; 4, química).
    Al añadir un idioma basta con poner aquí su lista; las signografías de los demás idiomas quedan en el menú, sin atajo. */
 const gradeKey = code => { const k = /^(?:Digit|Numpad)([1-9])$/.exec(code||''); return k ? GRADE_ORDER[LANG][k[1]-1] : undefined; };
@@ -10761,7 +10900,7 @@ function docBlocks(){
 }
 function suggestStyle(b){
   const L = doc.lines, SW = writeWidth(), idx = [];
-  for (let i=b.from;i<=b.to;i++){ const g = blockGrade(i); if (lineLead(L[i])<4 && g!=='math' && g!=='chem' && !isNem(g)) idx.push(i); }
+  for (let i=b.from;i<=b.to;i++){ const g = blockGrade(i); if (lineLead(L[i])<4 && !isMath(g) && g!=='chem' && !isNem(g)) idx.push(i); }
   if (!idx.length) return 'prose';
   if (idx.some(i=>FMT_ITEM.test(inkLine(L[i]).s.trim()))) return 'list';
   if (idx.length<2) return 'prose';
@@ -10807,7 +10946,7 @@ function formattedLines(style){
     const st = per[i] ? per[i].s : style, esp = !!(per[i] && per[i].e);
     if (st==='sheet'){ units.push(lead>=4 ? {type:'title', cells:l.slice(lead, lineEnd(l))} : {type:'raw', cells:esp ? [0,0].concat(l) : l}); cur = null; continue; }
     const g = blockGrade(i);
-    if (g==='math' || g==='chem' || isNem(g)){ units.push({type:'raw', cells:l}); cur = null; continue; }
+    if (isMath(g) || g==='chem' || isNem(g)){ units.push({type:'raw', cells:l}); cur = null; continue; }
     let end = l.length; while (end>lead && l[end-1]===0) end--;
     const body = l.slice(lead, end);
     if (lead>=4){ units.push({type:'title', cells:body}); cur = null; continue; }
@@ -11127,7 +11266,7 @@ const DOCX = (()=>{
       const g = blockGrade(li), sp = typeof lineSplit==='function' ? lineSplit(li) : null;
       let items = translate(line).map(it=>({...it}));
       if (skipB){ for (let k=0;k<skipB && k<items.length;k++) items[k].t = ''; skipB = 0; }
-      if (g==='math' || g==='nem'){
+      if (isMath(g) || g==='nem'){
         flush();
         let ink = g==='nem' ? '\uE016'+NEMETH.ink(items, AUX_O, AUX_C, ROOT) : mathInk(items);
         if (mathCarry){ const prev = mathCarry; mathCarry = ''; const op = prev.op; ink = prev.ink + (op && ink.startsWith(op) ? ink.slice(op.length) : ink); }
@@ -11593,7 +11732,7 @@ function lineSplit(li){
   if (!a || !b || !a.length || !b.length || a[a.length-1]===0) return null;
   if (blockStart(li+1)!==blockStart(li)) return null;
   const g = blockGrade(li);
-  if (g==='math'){
+  if (isMath(g)){
     const ia = translate(a), ib = translate(b);
     const endT = [...ia].reverse().find(it=>it && it.t)?.t || '', startT = ib.find(it=>it && it.t)?.t || '';
     const op = [...MATH_OPS].find(o=>endT.endsWith(o));
@@ -11673,20 +11812,20 @@ function checkDoc(){
   doc.lines.forEach((cells, li)=>{
     st.line = li;
     const g = blockGrade(li);
-    const P = g==='chem' ? [] : isNem(g) ? checkNemeth(cells, li, g==='nch') : g==='math' ? MX.check(cells, st) : g==='steno' ? checkSteno(cells, st) : isEng(g) ? checkEnglish(cells, st, g) : g==='pt1' ? checkPortuguese(cells, li, st) : checkIntegral(cells, st);
+    const P = g==='chem' ? [] : isNem(g) ? checkNemeth(cells, li, g==='nch') : isMath(g) ? MX.inBR(g==='mpt', ()=>MX.check(cells, st)) : g==='steno' ? checkSteno(cells, st) : isEng(g) ? checkEnglish(cells, st, g) : g==='pt1' ? checkPortuguese(cells, li, st) : checkIntegral(cells, st);
     const sp = lineSplit(li), spPrev = li>0 ? lineSplit(li-1) : null;
     P.forEach(p=>{
       /* fragmentos de una palabra partida: no se sugiere abreviar (B 16-1, 1.5) */
       if (/puede abreviarse más|can be abbreviated further|pode ser mais abreviada/.test(p.msg) && ((sp && sp.kind==='word' && p.b>sp.cellsA[0]) || (spPrev && spPrev.kind==='word' && p.a<spPrev.cellsB[1]))) return;
       /* una expresión partida: el signo al final y al comienzo de la línea no son errores */
-      if (g==='math' && ((sp && sp.kind==='math') || (spPrev && spPrev.kind==='math')) && /sin nada (después|antes)|seguidos|al final|al comienzo|Two consecutive|sem nada (depois|antes)|sem base antes|Dois sinais|Falta o que vem/.test(p.msg)) return;
+      if (isMath(g) && ((sp && sp.kind==='math') || (spPrev && spPrev.kind==='math')) && /sin nada (después|antes)|seguidos|al final|al comienzo|Two consecutive|sem nada (depois|antes)|sem base antes|Dois sinais|Falta o que vem/.test(p.msg)) return;
       all.push({line:li, ...p});
     });
     if (sp && sp.kind==='word' && sp.k>=0 && !isEng(g) && g!=='pt1'){
       const why = splitOk(sp.word, sp.k);
       if (why) all.push({line:li, a:sp.cellsA[0], b:cells.length, level:'sug', msg:TXL('Palabra partida «')+sp.part1+'-'+sp.part2+TXL('»: ')+why+'.'});
     }
-    if (g==='math' && sp && sp.kind==='math' && !sp.repeated)
+    if (isMath(g) && sp && sp.kind==='math' && !sp.repeated)
       all.push({line:li+1, a:0, b:1, level:'sug', msg:TXL('La expresión sigue de la línea anterior: al partirla se repite el signo ')+sp.op+TXL(' al comienzo de esta línea (Código Matemático Unificado, 14.2).')});
   });
   const OPEN_NAME = {'(':TXL('paréntesis'),'[':TXL('corchete'),'{':TXL('llave'),'⟨':TXL('paréntesis angular'),'¿':TXL('interrogación'),'¡':TXL('exclamación'),'“':TXL('comillas'),'«':TXL('comillas')};
@@ -11871,7 +12010,7 @@ function lineWarning(li){
   if (!warnErrors) return '';
   /* En Matemáticas también se avisa de paréntesis abiertos en esa línea que siguen sin cerrar; en braille integral no,
      porque una pregunta o un paréntesis pueden seguir en la línea siguiente */
-  const E = checkDoc().filter(p=>p.line===li && p.level==='error' && (blockGrade(li)==='math' || isNem(blockGrade(li)) || !/^Falta cerrar|^Not closed|is not closed|^Falta fechar/.test(p.msg)));
+  const E = checkDoc().filter(p=>p.line===li && p.level==='error' && (isMath(blockGrade(li)) || isNem(blockGrade(li)) || !/^Falta cerrar|^Not closed|is not closed|^Falta fechar/.test(p.msg)));
   if (!E.length) return '';
   if (E.length===1) return TXL(' Atención, en la línea ')+(li+1)+': '+E[0].msg+TXL(' F7 para revisar.');
   return TXL(' Atención: ')+E.length+TXL(' errores en la línea ')+(li+1)+TXL('. F7 para revisar.');
@@ -12218,6 +12357,10 @@ const inkToMath = (()=>{
   fix('>','135','rel');                          // 135 es «mayor que» o la letra o; el lector lo distingue
   fix('Δ','45-145','let');                       // delta mayúscula griega (no la diferencia simétrica ∆)
   fix('𝒰','456-136','let');
+  /* Variantes del código de Brasil */
+  let BR = false;
+  const SYM_BR = {}; [['∧','56-2','op'],['∨','56-3','op'],['⊻','56-356','op'],['·','3','op'],['•','3','op'],['⋅','3','op'],['∫','12346-156','let'],['∬','12346-12346-156','let'],['∭','12346-12346-12346-156','let'],['∂','456-145','let'],['∇','4-12456','let'],['𝕀','456-24','let'],['÷','256','op'],['∥','456-123','op'],['∫','12346-156','let'],['R$','46-1235-56','let'],['US$','46-136-46-234-56','let'],['$','56','let'],['€','4-15','let']].forEach(([t,p,k])=>{ SYM_BR[t] = {cells:dk(p), k, t}; });
+  const KEYS_BR = Object.keys(SYM_BR).sort((a,b)=>[...b].length-[...a].length), FN_BR = Object.keys(MX.FUNCS).concat(Object.keys(MX.BR_FUNCS)).filter(w=>!/^(cosec|arccosec|mcd|mcm|rad)$/.test(w)).sort((a,b)=>b.length-a.length);
   const KEYS = Object.keys(SYM).sort((a,b)=>[...b].length-[...a].length);
   /* Signos junto a los que se quitan los espacios (operación y relación), salvo ∴ y ∵, % y ‰, que van separados */
   const KEEP_SP = new Set(['∴','∵','%','‰',':','!','′','″','‴','°']);
@@ -12259,6 +12402,14 @@ const inkToMath = (()=>{
     };
     while (i < ch.length){
       const c = ch[i], nx = ch[i+1] || '';
+      if (BR){
+        const w = !/[a-z]/i.test(ch[i-1]||'') && FN_BR.find(w=>ch.slice(i,i+w.length).join('')===w && !/[a-z]/i.test(ch[i+w.length]||''));
+        if (w && i+w.length<ch.length){ push(...[...w].map(x=>LATC[x]), m('3')); endNum(); i += w.length; while (SPACE.test(ch[i]||'')) i++; continue; }        // sen x: sen, punto 3, x
+        const k = KEYS_BR.find(k=>[...k].every((x,j)=>ch[i+j]===x));
+        if (k){ while (SYM_BR[k].k==='op' && out.length && out[out.length-1]===0) out.pop(); push(...SYM_BR[k].cells); endNum(); i += [...k].length; if (SYM_BR[k].k==='op' || /\$|€/.test(k)) while (SPACE.test(ch[i]||'')) i++; continue; }
+        if (num && (c==='º' || c==='ª')){ let a = out.length-1; while (a>=0 && out[a]!==NUM){ out[a] = out[a]<<1; a--; } push(LATC[c==='º' ? 'o' : 'a']); endNum(); i++; continue; }
+        if (c==='⁄' && num){ let a = out.length-1; while (a>=0 && out[a]!==NUM){ out[a] = out[a]<<1; a--; } let j = i+1; while (isD(ch[j])){ push(DIGC[+ch[j]]); j++; } i = j; endNum(); continue; }          // numerador abajo, denominador arriba
+      }
       const wasNumLet = numLet; numLet = false;                              // letras que siguen a un número: 4ac
       /* Espacios: uno solo; se quitan junto a signos de operación y de relación; dentro de un número son
          separador de miles (12 500) o separan la parte entera de un número mixto (2 1⁄2) */
@@ -12345,7 +12496,7 @@ const inkToMath = (()=>{
     while (out.length && out[out.length-1]===0) out.pop();
     return {cells: out, skipped, endNum: num};
   }
-  return text => line(text);
+  return (text, br) => { BR = !!br; try{ return line(text); } finally { BR = false; } };
 })();
 window.__inkToMath = inkToMath;
 /* ---------- Transcribir un bloque de braille integral a estenografía (Documento técnico B 16-1) ----------
@@ -12535,7 +12686,7 @@ function pasteText(text){
   if (clip && text===clip.text) lines = clip.cells;
   else if (/^[⠀-⣿ \n]*$/.test(text) && /[⠀-⣿]/.test(text))
     lines = text.split('\n').map(l=>[...l].map(ch=> ch===' ' ? 0 : (ch.charCodeAt(0)-0x2800) & 63));
-  else if (caretGrade()==='math'){ asMath = true; lines = text.split('\n').map(l=>{ const r = inkToMath(l); skipped += r.skipped; return r.cells; }); }
+  else if (isMath(caretGrade())){ asMath = true; const br = caretGrade()==='mpt'; lines = text.split('\n').map(l=>{ const r = inkToMath(l, br); skipped += r.skipped; return r.cells; }); }
   else if (isNem(caretGrade())){ const q = caretGrade()==='nch'; asMath = q ? 'nch' : 'nem'; lines = text.split('\n').map(l=>{ const r = q ? NEMETH.encodeChem(l) : NEMETH.encode(l); skipped += r.skipped; return r.cells; }); }
   else if (caretGrade()==='chem'){ asMath = 'chem'; lines = text.split('\n').map(l=>{ const r = CH.fromInk(l); skipped += r.skipped; return r.cells; }); }
   else if (caretGrade()==='pt1') lines = text.split('\n').map(l=>{ const r = PTB.encode(l); skipped += r.skipped; return r.cells; });
@@ -12607,7 +12758,7 @@ const COMMANDS = {
   exit: exitApp, close: closeWork,
   contrast: ()=>toggleContrast(), voice: ()=>toggleVoice(), voicePick: ()=>openVoiceDlg(), expFormat: ()=>openFormatDlg(), brRead: ()=>toggleBrailleMode(), brCells: ()=>toggleBrCells(), zoomIn: ()=>setZoom(+1), zoomOut: ()=>setZoom(-1), zoomReset: ()=>setZoom(0),
   showTr: toggleShowTr, showEmpty: toggleShowEmpty, sound: toggleSound, volume: openVolDlg, readLine: ()=>readLine(), readAll: ()=>readAll(),
-  gIntegral: ()=>setGrade('integral'), gSteno: ()=>setGrade('steno'), gMath: ()=>setGrade('math'), gChem: ()=>setGrade('chem'), gEn1: ()=>setGrade('en1'), gEn2: ()=>setGrade('en2'), toEn2: ()=>openSteno('en2'), helpUeb: ()=>openHelp('hUeb'), gNem: ()=>setGrade('nem'), helpNem: ()=>openHelp('hNem'), gNch: ()=>setGrade('nch'), gPt1: ()=>setGrade('pt1'), helpPt: ()=>openHelp('hPt'), helpNch: ()=>openHelp('hNch'),
+  gIntegral: ()=>setGrade('integral'), gSteno: ()=>setGrade('steno'), gMath: ()=>setGrade('math'), gChem: ()=>setGrade('chem'), gEn1: ()=>setGrade('en1'), gEn2: ()=>setGrade('en2'), toEn2: ()=>openSteno('en2'), helpUeb: ()=>openHelp('hUeb'), gNem: ()=>setGrade('nem'), helpNem: ()=>openHelp('hNem'), gNch: ()=>setGrade('nch'), gPt1: ()=>setGrade('pt1'), gMpt: ()=>setGrade('mpt'), helpMpt: ()=>openHelp('hMpt'), helpPt: ()=>openHelp('hPt'), helpNch: ()=>openHelp('hNch'),
   helpUse: ()=>openHelp('hUse'), helpSR: ()=>openHelp('hSR'), helpKeys: ()=>openHelp('hKeys'), helpSigns: ()=>openHelp('hSigns'), helpMath: ()=>openHelp('hMath'), helpChem: ()=>openHelp('hChem'), helpSteno: ()=>openHelp('hSteno'), helpAbout: ()=>openHelp('hAbout')
 };
 /* ---------- Ver › Idioma de la aplicación ----------
