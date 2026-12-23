@@ -9556,7 +9556,7 @@ const MX = (()=>{
   const SETLOG_RE = new RegExp('['+Object.keys(SETLOG_NAME).join('').replace(/[\]\\^-]/g,'\\$&')+']','gu');
   function speak(text){
     let s = ' '+text+' ';
-    s = s.replace(/US\$\s*(\d[\d.,]*)/g, (a,n)=>' '+n+' '+SGL('dólares')+' ').replace(/R\$\s*(\d[\d.,]*)/g, (a,n)=>' '+n+' '+(LANG==='es'?'reales':'reais')+' ');
+    s = s.replace(/US\$\s*(\d+(?:[.,]\d+)*)/g, (a,n)=>' '+n+' '+SGL('dólares')+' ').replace(/R\$\s*(\d+(?:[.,]\d+)*)/g, (a,n)=>' '+n+' '+(LANG==='es'?'reales':'reais')+' ');
     s = s.replace(/(∀[^:]*):/g,TXL('$1, se cumple que ')).replace(/([∃∄][^:]*):/g,TXL('$1 tal que '));
     s = s.replace(/∃!/g,TXL(' existe un único ')).replace(/#(?=\S)/g,TXL(' cardinal de '));
     s = s.replace(/\{([^{}|]*)\|([^{}]*)\}/g,TXL(' abre llave $1 tal que $2 cierra llave '));
