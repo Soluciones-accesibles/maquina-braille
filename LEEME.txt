@@ -18,7 +18,8 @@ sistema y se cambia en Ver > Idioma de la aplicación
 Signografías: braille integral español, estenografía (B 16-1), matemáticas (CMU),
 química lineal (B 6-1), inglés integral y grado 2 (Unified English Braille, 2024)
 y matemáticas y química en inglés (código Nemeth 2022 y su guía de química, 2023) y portugués integral
-(Grafia Braille para a Língua Portuguesa, Brasil, 2006 y 2018). Las matemáticas (CMU, 2.ª edición, 2024) valen para español y portugués.
+(Grafia Braille para a Língua Portuguesa, Brasil, 2006 y 2018) y matemáticas en portugués
+(CMU de 2024, el mismo del español, y como opción el código de Brasil de 2006).
 Las excepciones de contracción del inglés se obtuvieron con las tablas del
 proyecto liblouis (LGPL 2.1 o posterior) y la lista de frecuencias del inglés de
 FrequencyWords (CC BY-SA 4.0).
