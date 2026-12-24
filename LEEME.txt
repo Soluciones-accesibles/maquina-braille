@@ -39,6 +39,7 @@ CONTENIDO DE ESTE REPOSITORIO
 - manifest.webmanifest .... nombre e iconos para instalarla como aplicación
 - sw.js ................... permite usarla sin conexión a internet
 - iconos .................. iconos de la aplicación
+- complemento-nvda ........ complemento de NVDA que cambia la voz según el idioma
 
 Las actualizaciones se publican subiendo un index.html nuevo y cambiando el
 texto de VERSION en sw.js; los equipos las reciben la próxima vez que abren
