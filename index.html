@@ -11548,7 +11548,7 @@ let fileHandle = null;
 const sigOf = () => JSON.stringify(doc.lines);
 function isDirty(){ return !isExample && doc.lines.some(l=>l.length) && (sigOf() !== (doc.savedSig||'') || !!doc.fmtDirty); }
 function cleanName(n){ return (n||'').replace(/(\.(pks|mbv))?\.(pks|mbv|json|brf|brl|bra|ban|txt)$/i,'').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,80) || TXL('trabajo'); }
-function setDocTitle(){ document.title = (doc.fileName ? doc.fileName+' — ' : '') + TXL('Máquina Braille Virtual'); }
+function setDocTitle(){ document.title = (doc.fileName ? doc.fileName+' — ' : '') + TXL('Máquina Braille Virtual') + (LANG==='pt' ? ' (Português)' : ''); }   // el complemento de NVDA reconoce el idioma por el final del título
 function markSaved(name){ doc.fileName = name; doc.savedSig = sigOf(); doc.fmtDirty = false; save(); setDocTitle(); }
 function toPKS(name){
   return JSON.stringify({formato:'maquina-braille-virtual', version:1, titulo:name||doc.fileName||'', signografia:blockGrade(0),
