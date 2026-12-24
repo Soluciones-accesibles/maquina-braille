@@ -11,7 +11,7 @@ los trabajos se guardan en archivos .mbv (Archivo > Guardar) y al salir
 pregunta si se quieren guardar los cambios.
 
 
-La interfaz está en español, inglés y portugués de Brasil: la primera vez toma el idioma del
+La interfaz está en español, inglés, portugués de Brasil, francés e italiano: la primera vez toma el idioma del
 sistema y se cambia en Ver > Idioma de la aplicación
 (View > Application language).
 
@@ -20,7 +20,9 @@ química lineal (B 6-1), inglés integral y grado 2 (Unified English Braille, 20
 y matemáticas y química en inglés (código Nemeth 2022 y su guía de química, 2023) y portugués integral
 (Grafia Braille para a Língua Portuguesa, Brasil, 3.ª edición, 2018) y matemáticas en portugués
 (CMU de 2024, el mismo del español, y como opción el código de Brasil de 2006)
-y química en portugués (Grafia Química Braille para Uso no Brasil, 3.ª edición, 2017).
+y química en portugués (Grafia Química Braille para Uso no Brasil, 3.ª edición, 2017),
+francés integral (Code braille français uniformisé, 2008) e italiano integral
+(Codice Braille Italiano).
 Las excepciones de contracción del inglés se obtuvieron con las tablas del
 proyecto liblouis (LGPL 2.1 o posterior) y la lista de frecuencias del inglés de
 FrequencyWords (CC BY-SA 4.0).
