@@ -26,8 +26,9 @@ Association Valentin Haüy, 2013), matemáticas y química en francés (Commissi
 Braille Français, 2007 y 2008), italiano integral,
 matemáticas y química en italiano (Codice Braille Italiano)
 catalán, gallego y euskera integral (documento técnico B 2, Comisión Braille Española, 2022),
-y alemán integral, Vollschrift y Basisschrift (Das System der deutschen Brailleschrift, BSKDL, 2021).
-Las excepciones de contracción del alemán se obtuvieron comparando 355 927 palabras con las tablas de liblouis.
+y alemán integral (Vollschrift y Basisschrift) y grado 2 (Kurzschrift) (Das System der deutschen Brailleschrift, BSKDL, 2021).
+Las reglas de contracción del alemán, integral y grado 2, se obtuvieron comparando unas 370 000 palabras con las
+tablas de liblouis (LGPL 2.1 o posterior); las frecuencias son del proyecto FrequencyWords (CC BY-SA 4.0).
 Las excepciones de contracción del inglés se obtuvieron con las tablas del
 proyecto liblouis (LGPL 2.1 o posterior) y la lista de frecuencias del inglés de
 FrequencyWords (CC BY-SA 4.0).
