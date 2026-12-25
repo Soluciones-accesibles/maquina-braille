@@ -11,7 +11,7 @@ los trabajos se guardan en archivos .mbv (Archivo > Guardar) y al salir
 pregunta si se quieren guardar los cambios.
 
 
-La interfaz está en español, inglés, portugués de Brasil, francés, italiano, catalán y gallego: la primera vez toma el idioma del
+La interfaz está en español, inglés, portugués de Brasil, francés, italiano, catalán, gallego y euskera: la primera vez toma el idioma del
 sistema y se cambia en Ver > Idioma de la aplicación
 (View > Application language).
 
@@ -25,7 +25,7 @@ francés integral (Code braille français uniformisé, 2008), francés grado II 
 Association Valentin Haüy, 2013), matemáticas y química en francés (Commission Évolution du
 Braille Français, 2007 y 2008), italiano integral,
 matemáticas y química en italiano (Codice Braille Italiano)
-y catalán y gallego integral (documento técnico B 2, Comisión Braille Española, 2022).
+y catalán, gallego y euskera integral (documento técnico B 2, Comisión Braille Española, 2022).
 Las excepciones de contracción del inglés se obtuvieron con las tablas del
 proyecto liblouis (LGPL 2.1 o posterior) y la lista de frecuencias del inglés de
 FrequencyWords (CC BY-SA 4.0).
