@@ -21832,10 +21832,17 @@ const MX = (()=>{
         T.push({k:'let', a:i, b:i+2, ch}); i+=2; continue;
       }
       if (c===m('135') && (!seq || seq.cells.length<2)){        // 135: «mayor que» o la letra o
-        let s = i, e = i+1; while (s>0 && cells[s-1] in LAT) s--; while (e<cells.length && cells[e] in LAT) e++;
-        const word = cells.slice(s,e).map(x=>LAT[x]).join('');
-        const isolated = (i===0 || cells[i-1]===0) && (i===cells.length-1 || cells[i+1]===0);
-        const text = isolated || ONLY_O.has(word) || (word.length>=3 && /[aeiu]/.test(word)) || word.length>=4;
+        /* la palabra se arma solo con letras: las cifras de un número (10>5) y los paréntesis no forman parte de ella */
+        let s = i, e = i+1; for (let q=T.length-1; q>=0 && T[q].b===s && T[q].k==='let' && cells[s-1] in LAT; q--){ s--; if (T[q].b-T[q].a>1) break; }
+        while (e<cells.length && cells[e] in LAT) e++;
+        const word = cells.slice(s,e).map(x=>LAT[x]).join(''), pvO = T[T.length-1], adj = pvO && pvO.b===i && i>0 && cells[i-1]!==0, nx = cells[i+1];
+        const isolated = (i===0 || cells[i-1]===0) && (i===cells.length-1 || nx===0);
+        /* operando a la izquierda: número, cierre, %, °, prima…; a la derecha: número, raíz o letra con prefijo */
+        const left = adj && (/^(num|close|post)$/.test(pvO.k) || (pvO.k==='op' && /^[%‰|‖]$/.test(pvO.t||'') && nx!==undefined && nx!==0));
+        const right = nx===NUM || nx===m('1246') || nx===m('46') || nx===m('4') || nx===m('45');
+        const alone = word==='o' && ((adj && pvO.k==='let') || (!adj && (right || nx===m('26') || nx===m('126'))));
+        const rel = left || alone || (right && s<i && e===i+1 && !ONLY_O.has(word));
+        const text = isolated || (!rel && (ONLY_O.has(word) || (word.length>=3 && /[aeiu]/.test(word)) || word.length>=4));
         if (text){ out[i] = {t:'o', say:'o'}; T.push({k:'let', a:i, b:i+1, ch:'o', word:true}); }
         else { out[i] = {t:'>', say:'mayor que'}; T.push({k:'rel', a:i, b:i+1, t:'>'}); }
         i++; continue;
