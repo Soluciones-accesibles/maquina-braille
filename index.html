@@ -24338,12 +24338,13 @@ const MX = (()=>{
     s = s.replace(/\(([^()]*)\)\s*∕\s*\(([^()]*)\)/g,TXL(' $1, sobre, $2 ')).replace(/\(([^()]*)\)\s*∕/g,TXL(' $1, sobre ')).replace(/∕\s*\(([^()]*)\)/g,TXL(' sobre, $1 ')).replace(/∕/g,TXL(' sobre '));
     s = s.replace(/\{([a-zA-Zα-ω][^{}:]{0,80}):/g,TXL('{$1 tal que '));
     s = s.replace(/ : /g,TXL(' dividido entre '));   // conjunto por comprensión: {x : …} → «tal que»
-    s = s.replace(/(\S)\/(\S)/g,TXL('$1 entre $2')).replace(/(\S):(\S)/g,TXL('$1 dividido entre $2'));
+    /* detrás de una potencia, un índice, una raíz o una letra griega queda un espacio: (a+b)²/2 */
+    s = s.replace(/([^\s\/])\s*\/(?=[^\s\/])(\S)/g,TXL('$1 entre $2')).replace(/(\S)\s*:(\S)/g,TXL('$1 dividido entre $2'));
     s = s.replace(/\(/g,TXL(' abre paréntesis ')).replace(/\)/g,TXL(' cierra paréntesis '));
     s = s.replace(/[αβγδεζηθικλμνξοπρστυφχψωΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ]/g, g=>' '+(isEN() ? greekEN(g) : trES(GRK_NAME[g]))+' ');
     s = s.replace(/𝕀/gu, ' '+SGL('conjunto de los números irracionales')+' ').replace(/[∫∬∭∂∇]/g, x=>' '+SGL({'∫':'integral de','∬':'integral doble de','∭':'integral triple de','∂':'derivada parcial','∇':'nabla'}[x])+' ');
     s = s.replace(/[ℕℤℚℝℂℍ𝕆ℙ]/g, x=>' '+SGL(SET_NAME[x])+' ');
-    s = s.replace(/(\S)\/(\S)/g,TXL('$1 entre $2')).replace(/\s\/\s/g,TXL(' entre ')).replace(/(\S):(\S)/g,TXL('$1 dividido entre $2')).replace(/!/g,' factorial ');
+    s = s.replace(/([^\s\/])\s*\/(?=[^\s\/])(\S)/g,TXL('$1 entre $2')).replace(/\s\/\s/g,TXL(' entre ')).replace(/(\S):(\S)/g,TXL('$1 dividido entre $2')).replace(/!/g,' factorial ');
     s = s.replace(/＿＿/g,TXL(' espacio para completar ')).replace(/□/g,TXL(' casilla para completar '));
     s = s.replace(/[≤≥≠≈≐≡≪≫≔∼≮≯≰≱∝∤<>±∓‰·⊙‖|…⟨⟩\[\]{}′″‴°]/g, x=>' '+REL[x]+' ');
     s = s.replace(/[×÷]/g, x=>' '+x+' ');                 // × y ÷ caen dentro del rango Á-ú: se separan para no tomarlos por letras
