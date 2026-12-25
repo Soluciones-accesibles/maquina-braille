@@ -21,8 +21,8 @@ y matemáticas y química en inglés (código Nemeth 2022 y su guía de química
 (Grafia Braille para a Língua Portuguesa, Brasil, 3.ª edición, 2018) y matemáticas en portugués
 (CMU de 2024, el mismo del español, y como opción el código de Brasil de 2006)
 y química en portugués (Grafia Química Braille para Uso no Brasil, 3.ª edición, 2017),
-francés integral (Code braille français uniformisé, 2008) e italiano integral
-(Codice Braille Italiano).
+francés integral (Code braille français uniformisé, 2008) e italiano integral,
+matemáticas y química en italiano (Codice Braille Italiano).
 Las excepciones de contracción del inglés se obtuvieron con las tablas del
 proyecto liblouis (LGPL 2.1 o posterior) y la lista de frecuencias del inglés de
 FrequencyWords (CC BY-SA 4.0).
