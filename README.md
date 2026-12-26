@@ -8,3 +8,5 @@ Abrir la aplicación: https://soluciones-accesibles.github.io/maquina-braille/
 ## Regleta Braille Virtual
 
 La Regleta es ahora una aplicación independiente: https://soluciones-accesibles.github.io/regleta-braille/
+
+Contacto: Soluciones Accesibles, solucionesaccesibles@hotmail.com
