@@ -27,7 +27,9 @@ Braille Français, 2007 y 2008), italiano integral,
 matemáticas y química en italiano (Codice Braille Italiano)
 catalán, gallego y euskera integral (documento técnico B 2, Comisión Braille Española, 2022),
 y alemán integral (Vollschrift y Basisschrift) y grado 2 (Kurzschrift) (Das System der deutschen Brailleschrift, BSKDL, 2021)
-y matemáticas en alemán (Das System der Mathematikschrift in der Deutschen Brailleschrift, BSKDL, 2015).
+y matemáticas en alemán (Das System der Mathematikschrift in der Deutschen Brailleschrift, BSKDL, 2015)
+y química en alemán (Chemieschrift), en una primera versión parcial, según el resumen de H. Ruhrmann,
+Spezielle Hilfsmittel für Blinde im Chemieunterricht.
 Las reglas de contracción del alemán, integral y grado 2, se obtuvieron comparando unas 370 000 palabras con las
 tablas de liblouis (LGPL 2.1 o posterior); las frecuencias son del proyecto FrequencyWords (CC BY-SA 4.0).
 Las excepciones de contracción del inglés se obtuvieron con las tablas del
