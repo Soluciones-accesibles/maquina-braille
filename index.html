@@ -23339,6 +23339,7 @@ const PT_TXT = {"Química en alemán": "Química em alemão", "Química en alem�
    ====================================================================== */
 const LANG_KEY = 'perkins-virtual-v1-lang';
 let LANG = (()=>{
+  { const q = (/[?&]lang=(es|en|pt|fr|it|ca|gl|eu|de)\b/.exec(location.search)||[])[1]; if (q) return q; }      // enlace con el idioma, como ?lang=en: vale para esa visita
   try{ const s = localStorage.getItem(LANG_KEY); if (/^(?:es|en|pt|fr|it|ca|gl|eu|de)$/.test(s||'')) return s; }catch(e){}
   let old = false; try{ old = !!localStorage.getItem('perkins-virtual-v1-prefs'); }catch(e){}
   const sys = ((navigator.languages && navigator.languages[0]) || navigator.language || 'es').toLowerCase();
@@ -30435,6 +30436,7 @@ function syncLang(){
 function setLang(l){
   if (l!==LANG){
     LANG = l; try{ localStorage.setItem(LANG_KEY, l); }catch(e){}
+    try { if (/[?&]lang=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash); } catch(e){}
     voiceName = voiceNames[l]; pickVoice();
     if (doc.lines.every(x=>!x.length)){ grade = GRADE_ORDER[l][0]; doc.lines.forEach(x=>lgSet(x, grade)); }      // hoja vacía: el braille del idioma elegido
     const rp = readPos ? {...readPos} : null;
