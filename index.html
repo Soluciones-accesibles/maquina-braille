@@ -27732,13 +27732,25 @@ function setVolume(v){ volume = v; if (master) master.gain.value = v; }
 /* Todo lo que se dice va al lector de pantalla (región viva) y, si «Voz» está activada, también a la voz del navegador */
 /* say: convierte símbolos a palabras (y en Matemáticas, a lenguaje matemático); sayRaw: mensajes de la aplicación tal cual */
 function say(text, force){ if (!text) return; syncCaretGrade(); if (ownWords(grade)) return sayRaw(text, force); sayRaw(spellable(speakable(String(text).replace(/l·l/g,'l\uE0F1l')), grade).replace(/\uE0F1/g,'·'), force); }          // la ele geminada (cel·les) no es el signo de multiplicar
-function sayRaw(text, force){
+function sayRaw(text, force, aloud){
   if (!text) return;
   if (sayHook){ sayHook(text); return; }      // la selección captura lo que diría el movimiento para añadir «seleccionado»
   stopReading(true);
-  announce(plainSep(text), force);
-  if (!voice) return;
-  try{ const s = window.speechSynthesis; s.cancel(); langParts(text, sayLang).forEach(([p,l])=>voiceParts(p).forEach(t=>s.speak(utter(t, null, l)))); }catch(e){}
+  const only = aloud && IOS && !voice;
+  if (!only) announce(plainSep(text), force);
+  if (!voice && !only) return;
+  try{ speakList(langParts(text, sayLang).flatMap(([p,l])=>voiceParts(p).map(t=>[t,l]))); }catch(e){ if (only) announce(plainSep(text), force); }
+}
+/* iPad y iPhone: «Leer la línea» y «Leer toda la hoja» suenan siempre con la voz de la aplicación, aunque «Voz» esté desactivada
+   (sin VoiceOver no se oiría nada). En ese caso el texto no se envía además a la región viva, para que no hablen dos voces. */
+const IOS = typeof navigator!=='undefined' && 'speechSynthesis' in window && (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1));
+let speechRefs = [];                              // Safari pierde «onend» si nadie conserva las emisiones
+function speakList(list, done){
+  const s = window.speechSynthesis; if (!IOS || s.speaking || s.pending) s.cancel();   // en Safari, cancelar sin nada que cancelar puede callar lo que sigue
+  const us = speechRefs = list.map(([t,l])=>utter(t, null, l)), end = ()=>{ if (speechRefs===us){ speechRefs = []; if (done) done(); } };
+  if (!us.length){ end(); return; }
+  us[us.length-1].onend = end; us.forEach(u=>{ u.onerror = e=>{ if (u===us[us.length-1] || e.error==='not-allowed') end(); }; });
+  us.forEach(u=>s.speak(u)); if (IOS) try{ s.resume(); }catch(e){}
 }
 /* Lectura de toda la hoja (F8) con la voz de la aplicación: línea por línea, para poder detenerla con F8 o Escape */
 let readingAll = false;
@@ -27771,7 +27783,7 @@ function lineText(line){
   return t || TXL('línea vacía');
 }
 /* F4: la línea donde está el cursor (de lectura o de escritura), sin moverlo */
-function readLine(){ const li = readPos ? readPos.line : doc.lines.length-1; sayIn(doc.lines[li].length ? blockGrade(li) : GRADE_ORDER[LANG][0], ()=>sayRaw(speakFor(TXL('Línea ')+(li+1)+': '+lineText(doc.lines[li])+splitNote(li), blockGrade(li)).replace(/\s+,/g,','), true)); }
+function readLine(){ const li = readPos ? readPos.line : doc.lines.length-1; sayIn(doc.lines[li].length ? blockGrade(li) : GRADE_ORDER[LANG][0], ()=>sayRaw(speakFor(TXL('Línea ')+(li+1)+': '+lineText(doc.lines[li])+splitNote(li), blockGrade(li)).replace(/\s+,/g,','), true, true)); }
 /* F3: la palabra donde está el cursor y los puntos de sus celdas, agrupados por lo que representan
    (en estenografía: «lección. 3 celdas: l, puntos 1 2 3; ección, puntos 1 5, 3 4 5 6») */
 function readWordDots(){
@@ -27804,14 +27816,12 @@ function readAll(){
   if (doc.lines.every(l=>!l.length)){ say(TXL('La hoja está vacía')); return; }
   if (stopReading()) return;                                            // F8 otra vez: detener
   let parts = doc.lines.map((l,i)=>speakFor(TXL('Línea ')+(i+1)+': '+lineText(l).replace(/[.…]$/,'')+splitNote(i)+'.', blockGrade(i)).replace(/\s+,/g,','));
-  if (!voice){ announce(plainSep(parts.join(' ')), true); return; }
+  if (!voice && !IOS){ announce(plainSep(parts.join(' ')), true); return; }
   try{
-    const s = window.speechSynthesis; s.cancel(); readingAll = true;
-    announce(TXL('Leyendo la hoja. F8 o Escape para detener'), true);
+    readingAll = true;
+    if (voice) announce(TXL('Leyendo la hoja. F8 o Escape para detener'), true);
     parts = parts.flatMap((p,i)=>langParts(p, doc.lines[i].length ? langOf(blockGrade(i)) : '').flatMap(([x,l])=>voiceParts(x).map(t=>[t,l])));
-    parts.forEach(([t,l],k)=>{ const u = utter(t, null, l);
-      if (k===parts.length-1) u.onend = ()=>{ readingAll = false; };
-      s.speak(u); });
+    speakList(parts, ()=>{ readingAll = false; });
   }catch(e){ readingAll = false; }
 }
 
