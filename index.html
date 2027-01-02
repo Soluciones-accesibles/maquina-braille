@@ -27736,14 +27736,15 @@ function sayRaw(text, force, aloud){
   if (!text) return;
   if (sayHook){ sayHook(text); return; }      // la selección captura lo que diría el movimiento para añadir «seleccionado»
   stopReading(true);
-  const only = aloud && IOS && !voice;
+  const only = aloud && READ_ALOUD && !voice;
   if (!only) announce(plainSep(text), force);
   if (!voice && !only) return;
   try{ speakList(langParts(text, sayLang).flatMap(([p,l])=>voiceParts(p).map(t=>[t,l]))); }catch(e){ if (only) announce(plainSep(text), force); }
 }
-/* iPad y iPhone: «Leer la línea» y «Leer toda la hoja» suenan siempre con la voz de la aplicación, aunque «Voz» esté desactivada
-   (sin VoiceOver no se oiría nada). En ese caso el texto no se envía además a la región viva, para que no hablen dos voces. */
+/* iPad, iPhone y Android: «Leer la línea» y «Leer toda la hoja» suenan siempre con la voz de la aplicación, aunque «Voz» esté desactivada
+   (sin VoiceOver o TalkBack no se oiría nada). En ese caso el texto no se envía además a la región viva, para que no hablen dos voces. */
 const IOS = typeof navigator!=='undefined' && 'speechSynthesis' in window && (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1));
+const READ_ALOUD = IOS || ('speechSynthesis' in window && /Android/i.test(navigator.userAgent));
 let speechRefs = [];                              // Safari pierde «onend» si nadie conserva las emisiones
 function speakList(list, done){
   const s = window.speechSynthesis; if (!IOS || s.speaking || s.pending) s.cancel();   // en Safari, cancelar sin nada que cancelar puede callar lo que sigue
@@ -27816,7 +27817,7 @@ function readAll(){
   if (doc.lines.every(l=>!l.length)){ say(TXL('La hoja está vacía')); return; }
   if (stopReading()) return;                                            // F8 otra vez: detener
   let parts = doc.lines.map((l,i)=>speakFor(TXL('Línea ')+(i+1)+': '+lineText(l).replace(/[.…]$/,'')+splitNote(i)+'.', blockGrade(i)).replace(/\s+,/g,','));
-  if (!voice && !IOS){ announce(plainSep(parts.join(' ')), true); return; }
+  if (!voice && !READ_ALOUD){ announce(plainSep(parts.join(' ')), true); return; }
   try{
     readingAll = true;
     if (voice) announce(TXL('Leyendo la hoja. F8 o Escape para detener'), true);
